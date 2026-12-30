@@ -4,7 +4,7 @@ import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:chirpdex/app/app.dart';
 import 'package:chirpdex/di/injection.dart';
-import 'package:chirpdex/features/counter/presentation/bloc/counter_bloc.dart';
+import 'package:chirpdex/features/birds/presentation/bloc/catalog_bloc.dart';
 import 'package:chirpdex/features/settings/domain/entities/app_settings.dart';
 import 'package:chirpdex/features/settings/domain/value_objects/theme_preference.dart';
 import 'package:chirpdex/features/settings/presentation/bloc/settings_bloc.dart';
@@ -15,8 +15,8 @@ import 'package:mocktail/mocktail.dart';
 
 import '../features/settings/helpers.dart';
 
-class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
-    implements CounterBloc;
+class _MockCatalogBloc extends MockBloc<CatalogEvent, CatalogState>
+    implements CatalogBloc;
 
 class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
     implements SettingsBloc;
@@ -45,11 +45,11 @@ void main() {
   setUp(() {
     session = _Session();
     addTearDown(session.controller.close);
-    final counterBloc = _MockCounterBloc();
-    when(() => counterBloc.state).thenReturn(const CounterState.loading());
+    final catalogBloc = _MockCatalogBloc();
+    when(() => catalogBloc.state).thenReturn(const CatalogState.loading());
     settingsBloc = _MockSettingsBloc();
     getIt
-      ..registerFactory<CounterBloc>(() => counterBloc)
+      ..registerFactory<CatalogBloc>(() => catalogBloc)
       ..registerFactory<SettingsBloc>(() => settingsBloc)
       ..registerSingleton<SessionStatus>(const NoSessionStatus())
       ..registerSingleton<AuthRoutePolicy>(AuthRoutePolicy.open);
@@ -68,13 +68,13 @@ void main() {
     tester,
   ) async {
     var created = 0;
-    await getIt.unregister<CounterBloc>();
+    await getIt.unregister<CatalogBloc>();
     await getIt.unregister<SessionStatus>();
     getIt
-      ..registerFactory<CounterBloc>(() {
+      ..registerFactory<CatalogBloc>(() {
         created++;
-        final bloc = _MockCounterBloc();
-        when(() => bloc.state).thenReturn(const CounterState.loading());
+        final bloc = _MockCatalogBloc();
+        when(() => bloc.state).thenReturn(const CatalogState.loading());
         return bloc;
       })
       ..registerSingleton<SessionStatus>(session);
@@ -106,6 +106,6 @@ void main() {
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.themeMode, ThemeMode.dark);
     expect(app.locale, const Locale('es'));
-    expect(find.text('Contador'), findsOneWidget);
+    expect(find.byTooltip('Abrir ajustes'), findsOneWidget);
   });
 }

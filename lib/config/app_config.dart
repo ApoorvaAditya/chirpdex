@@ -3,6 +3,7 @@
 
 import 'package:app_core/app_core.dart';
 import 'package:chirpdex/config/config_failure.dart';
+import 'package:chirpdex/config/xeno_canto_key.dart';
 import 'package:flutter/services.dart' show appFlavor;
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -27,6 +28,9 @@ abstract class AppConfig with _$AppConfig {
     required AppEnvironment environment,
     required HttpUrl apiBaseUrl,
     required Option<HttpUrl> sentryDsn,
+
+    /// The xeno-canto API key; without one the app shows no recordings.
+    required Option<XenoCantoKey> xenoCantoKey,
   }) = _AppConfig;
 
   /// Reads and validates the values compiled in with
@@ -35,6 +39,9 @@ abstract class AppConfig with _$AppConfig {
     appEnv: const String.fromEnvironment('APP_ENV'),
     apiBaseUrl: const String.fromEnvironment('API_BASE_URL'),
     sentryDsn: const String.fromEnvironment('SENTRY_DSN'),
+    // Not redundant: the analyzer sees the default, a build may define it.
+    // ignore: avoid_redundant_argument_values
+    xenoCantoKey: const String.fromEnvironment('XENO_CANTO_API_KEY'),
     flavor: Option.fromNullable(appFlavor),
   );
 
@@ -43,6 +50,8 @@ abstract class AppConfig with _$AppConfig {
   /// `APP_ENV` defaults to development, where `API_BASE_URL` defaults to
   /// `http://localhost:8080`; staging and production require it.
   ///
+  /// [xenoCantoKey] is optional: an empty one means none.
+  ///
   /// [flavor] is the native build flavor (`--flavor`), `None` for unflavored
   /// builds (web, Linux, Windows, tests). When set it must equal the
   /// environment, so a production build cannot run with development config.
@@ -50,6 +59,7 @@ abstract class AppConfig with _$AppConfig {
     required String appEnv,
     required String apiBaseUrl,
     required String sentryDsn,
+    String xenoCantoKey = '',
     Option<String> flavor = const None(),
   }) {
     final environment = appEnv.isEmpty
@@ -82,11 +92,14 @@ abstract class AppConfig with _$AppConfig {
                         ConfigFailure.invalid('API_BASE_URL', api.toString()),
                   )
                   .flatMap(
-                    (api) => _optionalHttpUrl('SENTRY_DSN', sentryDsn).map(
-                      (dsn) => AppConfig._internal(
-                        environment: env,
-                        apiBaseUrl: api,
-                        sentryDsn: dsn,
+                    (api) => _optionalHttpUrl('SENTRY_DSN', sentryDsn).flatMap(
+                      (dsn) => _optionalKey(xenoCantoKey).map(
+                        (key) => AppConfig._internal(
+                          environment: env,
+                          apiBaseUrl: api,
+                          sentryDsn: dsn,
+                          xenoCantoKey: key,
+                        ),
                       ),
                     ),
                   ),
@@ -102,4 +115,17 @@ abstract class AppConfig with _$AppConfig {
     String key,
     String raw,
   ) => raw.isEmpty ? right(const None()) : _httpUrl(key, raw).map(Some.new);
+
+  static Either<ConfigFailure, Option<XenoCantoKey>> _optionalKey(String raw) =>
+      raw.isEmpty
+      ? right(const None())
+      : XenoCantoKey.create(raw)
+            .map(Some.new)
+            // The key is not echoed in the failure: it is a secret.
+            .mapLeft(
+              (_) => const ConfigFailure.invalid(
+                'XENO_CANTO_API_KEY',
+                '<redacted>',
+              ),
+            );
 }

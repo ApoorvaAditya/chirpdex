@@ -1,7 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:chirpdex/app/not_found_page.dart';
-import 'package:chirpdex/features/counter/presentation/routes/counter_route.dart';
-import 'package:chirpdex/features/posts/presentation/routes/posts_route.dart';
+import 'package:chirpdex/features/birds/presentation/routes/birds_routes.dart';
 import 'package:chirpdex/features/settings/presentation/routes/settings_route.dart';
 import 'package:cupertino_native_better/cupertino_native_better.dart'
     show CNTabBarRouteObserver;
@@ -24,11 +23,11 @@ GoRouter createAppRouter({
   Listenable? refreshListenable,
   String? initialLocation,
 }) => GoRouter(
-  initialLocation: initialLocation ?? const CounterRoute().location,
+  initialLocation: initialLocation ?? const BrowseRoute().location,
   refreshListenable: refreshListenable,
   redirect: (_, state) =>
       policy.redirect(session.state, state.uri).toNullable(),
-  routes: [$counterRoute, $settingsRoute, $postsRoute],
+  routes: [$browseRoute, $settingsRoute],
   errorBuilder: (_, _) => const NotFoundPage(),
   // Keeps native Liquid Glass views below sheets and dialogs pushed on top.
   observers: [CNTabBarRouteObserver()],

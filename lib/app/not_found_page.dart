@@ -1,5 +1,5 @@
 import 'package:chirpdex/design_system/adaptive_buttons.dart';
-import 'package:chirpdex/features/counter/presentation/routes/counter_route.dart';
+import 'package:chirpdex/features/birds/presentation/routes/birds_routes.dart';
 import 'package:chirpdex/l10n/l10n.dart';
 import 'package:chirpdex/theme/theme_context.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,7 +30,7 @@ class NotFoundPage extends StatelessWidget {
                 SizedBox(height: context.spacing.md),
                 AdaptiveButton(
                   label: l10n.goHomeButtonLabel,
-                  onPressed: () => const CounterRoute().go(context),
+                  onPressed: () => const BrowseRoute().go(context),
                 ),
               ],
             ),

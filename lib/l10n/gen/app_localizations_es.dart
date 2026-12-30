@@ -13,68 +13,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appTitle => 'Chirpdex';
 
   @override
-  String get counterAppBarTitle => 'Contador';
-
-  @override
-  String get counterValueLabel => 'Valor actual';
-
-  @override
-  String counterValue(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return '$valueString';
-  }
-
-  @override
-  String counterValueSemanticLabel(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return 'Valor actual: $valueString';
-  }
-
-  @override
-  String get counterIncrementTooltip => 'Aumentar contador';
-
-  @override
-  String get counterDecrementTooltip => 'Disminuir contador';
-
-  @override
-  String get counterKeyboardHint =>
-      'Usa las flechas o + y − para cambiar el valor';
-
-  @override
-  String get counterErrorStorage =>
-      'No se pudo acceder a los datos guardados. Inténtalo de nuevo.';
-
-  @override
-  String get counterErrorCorruptedData =>
-      'No se pudieron leer los datos guardados del contador.';
-
-  @override
-  String counterErrorBelowMinimum(int min) {
-    final intl.NumberFormat minNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String minString = minNumberFormat.format(min);
-
-    return 'El contador no puede bajar de $minString.';
-  }
-
-  @override
-  String counterErrorAboveMaximum(int max) {
-    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String maxString = maxNumberFormat.format(max);
-
-    return 'El contador no puede superar $maxString.';
-  }
-
-  @override
   String get loadingSemanticLabel => 'Cargando';
 
   @override
@@ -176,23 +114,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudieron leer tus ajustes guardados; se usan los predeterminados.';
 
   @override
-  String get postsTitle => 'Publicaciones';
-
-  @override
-  String get postsEmpty => 'Aún no hay publicaciones.';
-
-  @override
-  String get postsOpenTooltip => 'Abrir publicaciones';
-
-  @override
-  String postsOfflineNotice(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return 'Sin conexión. Se muestran las publicaciones guardadas el $dateString.';
-  }
-
-  @override
   String get offlineDataSection => 'Datos sin conexión';
 
   @override
@@ -208,4 +129,172 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get offlineDataClearFailed =>
       'No se pudieron borrar todos los datos sin conexión. Inténtalo de nuevo.';
+
+  @override
+  String get browseTitle => 'Chirpdex';
+
+  @override
+  String get browseSearchLabel => 'Buscar aves';
+
+  @override
+  String get browseSearchHint => 'Nombre, nombre científico o familia';
+
+  @override
+  String get browseModeLabel => 'Explorar por';
+
+  @override
+  String get browseModeFamilies => 'Familias';
+
+  @override
+  String get browseModeAlphabetical => 'De la A a la Z';
+
+  @override
+  String browseNoResults(String query) {
+    return 'Ninguna ave coincide con «$query».';
+  }
+
+  @override
+  String browseResultCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString aves',
+      one: '1 ave',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catalogErrorUnreadable => 'No se pudo leer la lista de aves.';
+
+  @override
+  String get catalogErrorInvalid =>
+      'La lista de aves no contiene aves válidas.';
+
+  @override
+  String familySpeciesCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString especies',
+      one: '1 especie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get familyNotFound => 'No hay ninguna familia con este número.';
+
+  @override
+  String dexLabel(String digits) {
+    return 'N.º $digits';
+  }
+
+  @override
+  String get birdNotFound => 'No hay ninguna ave con este número.';
+
+  @override
+  String birdOpenSemanticLabel(String name, String digits) {
+    return '$name, número $digits';
+  }
+
+  @override
+  String get laneSongs => 'Cantos';
+
+  @override
+  String get laneCalls => 'Reclamos';
+
+  @override
+  String get laneOther => 'Otros sonidos';
+
+  @override
+  String laneCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString grabaciones',
+      one: '1 grabación',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordingsLoading => 'Cargando grabaciones';
+
+  @override
+  String get recordingsNone =>
+      'xeno-canto aún no tiene grabaciones de esta ave.';
+
+  @override
+  String get recordingsNeedKey =>
+      'Las grabaciones necesitan una clave de la API de xeno-canto, y esta compilación no tiene ninguna.';
+
+  @override
+  String recordingQuality(String grade) {
+    return 'Calidad $grade';
+  }
+
+  @override
+  String get recordingUnrated => 'Sin valorar';
+
+  @override
+  String recordingLength(int minutes, String seconds) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$minutesString:$seconds';
+  }
+
+  @override
+  String recordingCredit(String recordist, String licence, String catalogue) {
+    return '$recordist · $licence · $catalogue';
+  }
+
+  @override
+  String sonogramSemanticLabel(String lane) {
+    return 'Sonograma de una grabación de $lane';
+  }
+
+  @override
+  String photoSemanticLabel(String name) {
+    return 'Foto de un $name';
+  }
+
+  @override
+  String photoCredit(String credit) {
+    return 'Foto $credit';
+  }
+
+  @override
+  String get photoUnavailable => 'Sin foto';
+
+  @override
+  String get aboutTitle => 'Acerca de';
+
+  @override
+  String get aboutSource => 'De Wikipedia · CC BY-SA';
+
+  @override
+  String get aboutNone => 'Wikipedia no tiene ningún artículo sobre esta ave.';
+
+  @override
+  String get aboutLoading => 'Cargando la descripción';
+
+  @override
+  String birdHeaderLine(String digits, String family) {
+    return 'N.º $digits · $family';
+  }
 }

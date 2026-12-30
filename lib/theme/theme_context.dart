@@ -1,4 +1,5 @@
 import 'package:chirpdex/theme/app_spacing.dart';
+import 'package:chirpdex/theme/sound_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Short-hands for reading the theme from a [BuildContext].
@@ -15,4 +16,8 @@ extension ThemeContext on BuildContext {
   /// The active [AppSpacing]; falls back to [AppSpacing.regular] so a missing
   /// extension can never crash a widget.
   AppSpacing get spacing => theme.extension<AppSpacing>() ?? AppSpacing.regular;
+
+  /// The active [SoundColors]; falls back to the light ones so a missing
+  /// extension can never crash a widget.
+  SoundColors get sounds => theme.extension<SoundColors>() ?? SoundColors.light;
 }

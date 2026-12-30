@@ -15,27 +15,28 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AppConfig {
 
- AppEnvironment get environment; HttpUrl get apiBaseUrl; Option<HttpUrl> get sentryDsn;
+ AppEnvironment get environment; HttpUrl get apiBaseUrl; Option<HttpUrl> get sentryDsn;/// The xeno-canto API key; without one the app shows no recordings.
+ Option<XenoCantoKey> get xenoCantoKey;
 
 
 
 @override
 bool operator ==(Object other) {
   final _this = this as AppConfig;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppConfig&&(identical(other.environment, _this.environment) || other.environment == _this.environment)&&(identical(other.apiBaseUrl, _this.apiBaseUrl) || other.apiBaseUrl == _this.apiBaseUrl)&&(identical(other.sentryDsn, _this.sentryDsn) || other.sentryDsn == _this.sentryDsn));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppConfig&&(identical(other.environment, _this.environment) || other.environment == _this.environment)&&(identical(other.apiBaseUrl, _this.apiBaseUrl) || other.apiBaseUrl == _this.apiBaseUrl)&&(identical(other.sentryDsn, _this.sentryDsn) || other.sentryDsn == _this.sentryDsn)&&(identical(other.xenoCantoKey, _this.xenoCantoKey) || other.xenoCantoKey == _this.xenoCantoKey));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AppConfig;
-  return Object.hash(runtimeType,_this.environment,_this.apiBaseUrl,_this.sentryDsn);
+  return Object.hash(runtimeType,_this.environment,_this.apiBaseUrl,_this.sentryDsn,_this.xenoCantoKey);
 }
 
 @override
 String toString() {
   final _this = this as AppConfig;
-  return 'AppConfig(environment: ${_this.environment}, apiBaseUrl: ${_this.apiBaseUrl}, sentryDsn: ${_this.sentryDsn})';
+  return 'AppConfig(environment: ${_this.environment}, apiBaseUrl: ${_this.apiBaseUrl}, sentryDsn: ${_this.sentryDsn}, xenoCantoKey: ${_this.xenoCantoKey})';
 }
 
 
@@ -49,30 +50,32 @@ String toString() {
 
 
 class _AppConfig extends AppConfig {
-  const _AppConfig({required this.environment, required this.apiBaseUrl, required this.sentryDsn}): super._();
+  const _AppConfig({required this.environment, required this.apiBaseUrl, required this.sentryDsn, required this.xenoCantoKey}): super._();
   
 
 @override final  AppEnvironment environment;
 @override final  HttpUrl apiBaseUrl;
 @override final  Option<HttpUrl> sentryDsn;
+/// The xeno-canto API key; without one the app shows no recordings.
+@override final  Option<XenoCantoKey> xenoCantoKey;
 
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppConfig&&(identical(other.environment, environment) || other.environment == environment)&&(identical(other.apiBaseUrl, apiBaseUrl) || other.apiBaseUrl == apiBaseUrl)&&(identical(other.sentryDsn, sentryDsn) || other.sentryDsn == sentryDsn));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppConfig&&(identical(other.environment, environment) || other.environment == environment)&&(identical(other.apiBaseUrl, apiBaseUrl) || other.apiBaseUrl == apiBaseUrl)&&(identical(other.sentryDsn, sentryDsn) || other.sentryDsn == sentryDsn)&&(identical(other.xenoCantoKey, xenoCantoKey) || other.xenoCantoKey == xenoCantoKey));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,environment,apiBaseUrl,sentryDsn);
+    return Object.hash(runtimeType,environment,apiBaseUrl,sentryDsn,xenoCantoKey);
 }
 
 @override
 String toString() {
-    return 'AppConfig._internal(environment: $environment, apiBaseUrl: $apiBaseUrl, sentryDsn: $sentryDsn)';
+    return 'AppConfig._internal(environment: $environment, apiBaseUrl: $apiBaseUrl, sentryDsn: $sentryDsn, xenoCantoKey: $xenoCantoKey)';
 }
 
 

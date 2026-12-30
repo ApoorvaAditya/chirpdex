@@ -11,89 +11,78 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:app_core/app_core.dart' as _i130;
+import 'package:chirpdex/config/app_config.dart' as _i86;
+import 'package:chirpdex/features/birds/application/get_bird_media.dart'
+    as _i956;
+import 'package:chirpdex/features/birds/application/get_catalog.dart' as _i434;
+import 'package:chirpdex/features/birds/data/birds_data_module.dart' as _i167;
+import 'package:chirpdex/features/birds/data/datasources/media_apis.dart'
+    as _i238;
+import 'package:chirpdex/features/birds/data/repositories/bird_media_repositories.dart'
+    as _i481;
+import 'package:chirpdex/features/birds/data/repositories/catalog_repository_impl.dart'
+    as _i126;
+import 'package:chirpdex/features/birds/domain/repositories/i_bird_media_repository.dart'
+    as _i464;
+import 'package:chirpdex/features/birds/domain/repositories/i_catalog_repository.dart'
+    as _i530;
+import 'package:chirpdex/features/birds/presentation/bloc/bird_bloc.dart'
+    as _i114;
+import 'package:chirpdex/features/birds/presentation/bloc/catalog_bloc.dart'
+    as _i632;
+import 'package:chirpdex/features/offline_data/application/clear_offline_data.dart'
+    as _i508;
+import 'package:chirpdex/features/offline_data/presentation/bloc/offline_data_bloc.dart'
+    as _i1012;
+import 'package:chirpdex/features/settings/application/get_settings.dart'
+    as _i618;
+import 'package:chirpdex/features/settings/application/update_locale_preference.dart'
+    as _i94;
+import 'package:chirpdex/features/settings/application/update_theme_preference.dart'
+    as _i970;
+import 'package:chirpdex/features/settings/data/datasources/settings_local_data_source.dart'
+    as _i739;
+import 'package:chirpdex/features/settings/data/datasources/settings_local_data_source_impl.dart'
+    as _i388;
+import 'package:chirpdex/features/settings/data/repositories/settings_repository_impl.dart'
+    as _i884;
+import 'package:chirpdex/features/settings/data/settings_data_module.dart'
+    as _i951;
+import 'package:chirpdex/features/settings/domain/repositories/i_settings_repository.dart'
+    as _i99;
+import 'package:chirpdex/features/settings/presentation/bloc/settings_bloc.dart'
+    as _i202;
+import 'package:chirpdex/infrastructure/app/app_info_module.dart' as _i765;
+import 'package:chirpdex/infrastructure/app/flutter_app_lifecycle.dart'
+    as _i494;
+import 'package:chirpdex/infrastructure/assets/bundle_asset_reader.dart'
+    as _i131;
+import 'package:chirpdex/infrastructure/logging/logging_module.dart' as _i706;
+import 'package:chirpdex/infrastructure/network/connectivity_plus_service.dart'
+    as _i780;
+import 'package:chirpdex/infrastructure/network/network_module.dart' as _i362;
+import 'package:chirpdex/infrastructure/network/no_token_refresher.dart'
+    as _i601;
+import 'package:chirpdex/infrastructure/network/secure_storage_access_token_provider.dart'
+    as _i735;
+import 'package:chirpdex/infrastructure/offline/offline_module.dart' as _i1046;
+import 'package:chirpdex/infrastructure/reporting/reporting_module.dart'
+    as _i906;
+import 'package:chirpdex/infrastructure/session/no_session_status.dart'
+    as _i660;
+import 'package:chirpdex/infrastructure/session/session_data_cleaner.dart'
+    as _i836;
+import 'package:chirpdex/infrastructure/session/session_module.dart' as _i191;
+import 'package:chirpdex/infrastructure/storage/data_erasure_module.dart'
+    as _i405;
+import 'package:chirpdex/infrastructure/storage/flutter_secure_storage_impl.dart'
+    as _i838;
+import 'package:chirpdex/infrastructure/storage/hive_key_value_storage_factory.dart'
+    as _i686;
+import 'package:chirpdex/infrastructure/time/time_module.dart' as _i285;
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
-import 'package:chirpdex/config/app_config.dart' as _i116;
-import 'package:chirpdex/features/counter/application/decrement_counter.dart'
-    as _i436;
-import 'package:chirpdex/features/counter/application/get_counter.dart'
-    as _i947;
-import 'package:chirpdex/features/counter/application/increment_counter.dart'
-    as _i677;
-import 'package:chirpdex/features/counter/data/counter_data_module.dart'
-    as _i105;
-import 'package:chirpdex/features/counter/data/datasources/counter_local_data_source.dart'
-    as _i318;
-import 'package:chirpdex/features/counter/data/datasources/counter_local_data_source_impl.dart'
-    as _i628;
-import 'package:chirpdex/features/counter/data/repositories/counter_repository_impl.dart'
-    as _i922;
-import 'package:chirpdex/features/counter/domain/repositories/i_counter_repository.dart'
-    as _i446;
-import 'package:chirpdex/features/counter/presentation/bloc/counter_bloc.dart'
-    as _i629;
-import 'package:chirpdex/features/offline_data/application/clear_offline_data.dart'
-    as _i57;
-import 'package:chirpdex/features/offline_data/presentation/bloc/offline_data_bloc.dart'
-    as _i489;
-import 'package:chirpdex/features/posts/application/get_posts.dart' as _i856;
-import 'package:chirpdex/features/posts/data/datasources/posts_api.dart'
-    as _i298;
-import 'package:chirpdex/features/posts/data/datasources/posts_remote_data_source.dart'
-    as _i196;
-import 'package:chirpdex/features/posts/data/datasources/posts_remote_data_source_impl.dart'
-    as _i874;
-import 'package:chirpdex/features/posts/data/posts_data_module.dart' as _i39;
-import 'package:chirpdex/features/posts/data/repositories/posts_repository_impl.dart'
-    as _i146;
-import 'package:chirpdex/features/posts/domain/repositories/i_posts_repository.dart'
-    as _i745;
-import 'package:chirpdex/features/posts/presentation/bloc/posts_bloc.dart'
-    as _i28;
-import 'package:chirpdex/features/settings/application/get_settings.dart'
-    as _i702;
-import 'package:chirpdex/features/settings/application/update_locale_preference.dart'
-    as _i652;
-import 'package:chirpdex/features/settings/application/update_theme_preference.dart'
-    as _i119;
-import 'package:chirpdex/features/settings/data/datasources/settings_local_data_source.dart'
-    as _i109;
-import 'package:chirpdex/features/settings/data/datasources/settings_local_data_source_impl.dart'
-    as _i49;
-import 'package:chirpdex/features/settings/data/repositories/settings_repository_impl.dart'
-    as _i398;
-import 'package:chirpdex/features/settings/data/settings_data_module.dart'
-    as _i1040;
-import 'package:chirpdex/features/settings/domain/repositories/i_settings_repository.dart'
-    as _i611;
-import 'package:chirpdex/features/settings/presentation/bloc/settings_bloc.dart'
-    as _i1015;
-import 'package:chirpdex/infrastructure/app/app_info_module.dart' as _i642;
-import 'package:chirpdex/infrastructure/app/flutter_app_lifecycle.dart'
-    as _i115;
-import 'package:chirpdex/infrastructure/logging/logging_module.dart' as _i915;
-import 'package:chirpdex/infrastructure/network/connectivity_plus_service.dart'
-    as _i876;
-import 'package:chirpdex/infrastructure/network/network_module.dart' as _i521;
-import 'package:chirpdex/infrastructure/network/no_token_refresher.dart'
-    as _i242;
-import 'package:chirpdex/infrastructure/network/secure_storage_access_token_provider.dart'
-    as _i349;
-import 'package:chirpdex/infrastructure/offline/offline_module.dart' as _i773;
-import 'package:chirpdex/infrastructure/reporting/reporting_module.dart'
-    as _i356;
-import 'package:chirpdex/infrastructure/session/no_session_status.dart' as _i69;
-import 'package:chirpdex/infrastructure/session/session_data_cleaner.dart'
-    as _i798;
-import 'package:chirpdex/infrastructure/session/session_module.dart' as _i1027;
-import 'package:chirpdex/infrastructure/storage/data_erasure_module.dart'
-    as _i814;
-import 'package:chirpdex/infrastructure/storage/flutter_secure_storage_impl.dart'
-    as _i148;
-import 'package:chirpdex/infrastructure/storage/hive_key_value_storage_factory.dart'
-    as _i969;
-import 'package:chirpdex/infrastructure/time/time_module.dart' as _i451;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -109,10 +98,9 @@ extension GetItInjectableX on _i174.GetIt {
     final loggingModule = _$LoggingModule();
     final settingsDataModule = _$SettingsDataModule();
     final reportingModule = _$ReportingModule();
-    final counterDataModule = _$CounterDataModule();
-    final networkModule = _$NetworkModule();
     final dataErasureModule = _$DataErasureModule();
-    final postsDataModule = _$PostsDataModule();
+    final networkModule = _$NetworkModule();
+    final birdsDataModule = _$BirdsDataModule();
     await gh.singletonAsync<_i130.AppInfo>(
       () => appInfoModule.appInfo(),
       preResolve: true,
@@ -124,31 +112,32 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i130.Clock>(() => timeModule.clock());
     gh.lazySingleton<_i130.RandomSource>(() => timeModule.randomSource());
     gh.lazySingleton<_i130.LogPolicy>(
-      () => loggingModule.logPolicy(gh<_i116.AppConfig>()),
+      () => loggingModule.logPolicy(gh<_i86.AppConfig>()),
     );
-    gh.lazySingleton<_i130.SessionStatus>(() => const _i69.NoSessionStatus());
+    gh.lazySingleton<_i130.SecureStorage>(
+      () => _i838.FlutterSecureStorageImpl.create(),
+    );
     gh.lazySingleton<_i130.IdGenerator>(
       () => timeModule.idGenerator(gh<_i130.RandomSource>()),
     );
+    gh.lazySingleton<_i130.ConnectivityService>(
+      () => _i780.ConnectivityPlusService.create(),
+    );
     await gh.singletonAsync<_i130.KeyValueStorageFactory>(
-      () => _i969.HiveKeyValueStorageFactory.create(),
+      () => _i686.HiveKeyValueStorageFactory.create(),
       preResolve: true,
     );
-    gh.lazySingleton<_i130.AppLifecycle>(
-      () => _i115.FlutterAppLifecycle.create(),
-    );
-    gh.lazySingleton<_i130.ConnectivityService>(
-      () => _i876.ConnectivityPlusService.create(),
-    );
-    gh.lazySingleton<_i130.SessionExpiryListener>(
-      () => const _i242.NoSessionExpiryListener(),
-    );
-    gh.lazySingleton<_i130.SecureStorage>(
-      () => _i148.FlutterSecureStorageImpl.create(),
-    );
     gh.lazySingleton<_i130.TokenRefresher>(
-      () => const _i242.NoTokenRefresher(),
+      () => const _i601.NoTokenRefresher(),
     );
+    gh.lazySingleton<_i130.SessionStatus>(() => const _i660.NoSessionStatus());
+    gh.lazySingleton<_i130.SessionExpiryListener>(
+      () => const _i601.NoSessionExpiryListener(),
+    );
+    gh.lazySingleton<_i130.AppLifecycle>(
+      () => _i494.FlutterAppLifecycle.create(),
+    );
+    gh.lazySingleton<_i130.AssetReader>(() => _i131.BundleAssetReader.root());
     await gh.singletonAsync<_i130.KeyValueStorage>(
       () => settingsDataModule.settingsKeyValueStorage(
         gh<_i130.KeyValueStorageFactory>(),
@@ -163,29 +152,22 @@ extension GetItInjectableX on _i174.GetIt {
     );
     await gh.singletonAsync<_i130.CrashReporter>(
       () => reportingModule.crashReporter(
-        gh<_i116.AppConfig>(),
+        gh<_i86.AppConfig>(),
         gh<_i130.AppInfo>(),
       ),
       preResolve: true,
     );
     gh.lazySingleton<_i130.AccessTokenProvider>(
-      () => _i349.SecureStorageAccessTokenProvider(gh<_i130.SecureStorage>()),
-    );
-    await gh.singletonAsync<_i130.KeyValueStorage>(
-      () => counterDataModule.counterKeyValueStorage(
-        gh<_i130.KeyValueStorageFactory>(),
-      ),
-      instanceName: 'counter',
-      preResolve: true,
-    );
-    gh.lazySingleton<_i109.SettingsLocalDataSource>(
-      () => _i49.SettingsLocalDataSourceImpl(
-        gh<_i130.KeyValueStorage>(instanceName: 'settings'),
-      ),
+      () => _i735.SecureStorageAccessTokenProvider(gh<_i130.SecureStorage>()),
     );
     gh.lazySingleton<_i130.OfflineCache>(
       () => offlineModule.offlineCache(
         gh<_i130.KeyValueStorage>(instanceName: 'offline_cache'),
+      ),
+    );
+    gh.lazySingleton<_i739.SettingsLocalDataSource>(
+      () => _i388.SettingsLocalDataSourceImpl(
+        gh<_i130.KeyValueStorage>(instanceName: 'settings'),
       ),
     );
     gh.lazySingleton<_i130.AppLogger>(
@@ -196,22 +178,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.IdGenerator>(),
       ),
     );
-    gh.lazySingleton<_i318.CounterLocalDataSource>(
-      () => _i628.CounterLocalDataSourceImpl(
-        gh<_i130.KeyValueStorage>(instanceName: 'counter'),
-      ),
-    );
-    gh.lazySingleton<_i361.Dio>(
-      () => networkModule.dio(
-        gh<_i116.AppConfig>(),
-        gh<_i130.AccessTokenProvider>(),
-        gh<_i130.TokenRefresher>(),
-        gh<_i130.SessionExpiryListener>(),
-        gh<_i130.AppLogger>(),
-      ),
-    );
-    gh.factory<_i57.ClearOfflineData>(
-      () => _i57.ClearOfflineData(gh<_i130.OfflineCache>()),
+    gh.factory<_i508.ClearOfflineData>(
+      () => _i508.ClearOfflineData(gh<_i130.OfflineCache>()),
     );
     gh.lazySingleton<_i130.LocalDataEraser>(
       () => dataErasureModule.userDataEraserFor(
@@ -220,14 +188,39 @@ extension GetItInjectableX on _i174.GetIt {
       ),
       instanceName: 'user_data_eraser',
     );
-    gh.factory<_i489.OfflineDataBloc>(
-      () => _i489.OfflineDataBloc(gh<_i57.ClearOfflineData>()),
-    );
-    gh.lazySingleton<_i611.ISettingsRepository>(
-      () => _i398.SettingsRepositoryImpl(
-        gh<_i109.SettingsLocalDataSource>(),
+    gh.lazySingleton<_i99.ISettingsRepository>(
+      () => _i884.SettingsRepositoryImpl(
+        gh<_i739.SettingsLocalDataSource>(),
         gh<_i130.AppLogger>(),
       ),
+    );
+    gh.lazySingleton<_i530.ICatalogRepository>(
+      () => _i126.CatalogRepositoryImpl(
+        gh<_i130.AssetReader>(),
+        gh<_i130.AppLogger>(),
+      ),
+    );
+    gh.lazySingleton<_i361.Dio>(
+      () => networkModule.publicApiDio(gh<_i130.AppLogger>()),
+      instanceName: 'publicApis',
+    );
+    gh.lazySingleton<_i361.Dio>(
+      () => networkModule.dio(
+        gh<_i86.AppConfig>(),
+        gh<_i130.AccessTokenProvider>(),
+        gh<_i130.TokenRefresher>(),
+        gh<_i130.SessionExpiryListener>(),
+        gh<_i130.AppLogger>(),
+      ),
+    );
+    gh.factory<_i618.GetSettings>(
+      () => _i618.GetSettings(gh<_i99.ISettingsRepository>()),
+    );
+    gh.factory<_i94.UpdateLocalePreference>(
+      () => _i94.UpdateLocalePreference(gh<_i99.ISettingsRepository>()),
+    );
+    gh.factory<_i970.UpdateThemePreference>(
+      () => _i970.UpdateThemePreference(gh<_i99.ISettingsRepository>()),
     );
     gh.lazySingleton<_i130.LocalDataEraser>(
       () => dataErasureModule.localDataEraser(
@@ -236,93 +229,94 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.AppLogger>(),
       ),
     );
-    gh.lazySingleton<_i298.PostsApi>(
-      () => postsDataModule.postsApi(gh<_i361.Dio>()),
-    );
-    gh.singleton<_i798.SessionDataCleaner>(
-      () => _i798.SessionDataCleaner(
+    gh.singleton<_i836.SessionDataCleaner>(
+      () => _i836.SessionDataCleaner(
         gh<_i130.SessionStatus>(),
         gh<_i130.LocalDataEraser>(instanceName: 'user_data_eraser'),
         gh<_i130.AppLogger>(),
       ),
       dispose: (i) => i.dispose(),
     );
-    gh.lazySingleton<_i446.ICounterRepository>(
-      () => _i922.CounterRepositoryImpl(
-        gh<_i318.CounterLocalDataSource>(),
-        gh<_i130.AppLogger>(),
+    gh.factory<_i1012.OfflineDataBloc>(
+      () => _i1012.OfflineDataBloc(gh<_i508.ClearOfflineData>()),
+    );
+    gh.lazySingleton<_i238.XenoCantoApi>(
+      () => birdsDataModule.xenoCantoApi(
+        gh<_i361.Dio>(instanceName: 'publicApis'),
       ),
     );
-    gh.factory<_i436.DecrementCounter>(
-      () => _i436.DecrementCounter(gh<_i446.ICounterRepository>()),
-    );
-    gh.factory<_i947.GetCounter>(
-      () => _i947.GetCounter(gh<_i446.ICounterRepository>()),
-    );
-    gh.factory<_i677.IncrementCounter>(
-      () => _i677.IncrementCounter(gh<_i446.ICounterRepository>()),
-    );
-    gh.lazySingleton<_i196.PostsRemoteDataSource>(
-      () => _i874.PostsRemoteDataSourceImpl(gh<_i298.PostsApi>()),
-    );
-    gh.factory<_i702.GetSettings>(
-      () => _i702.GetSettings(gh<_i611.ISettingsRepository>()),
-    );
-    gh.factory<_i652.UpdateLocalePreference>(
-      () => _i652.UpdateLocalePreference(gh<_i611.ISettingsRepository>()),
-    );
-    gh.factory<_i119.UpdateThemePreference>(
-      () => _i119.UpdateThemePreference(gh<_i611.ISettingsRepository>()),
-    );
-    gh.lazySingleton<_i745.IPostsRepository>(
-      () => _i146.PostsRepositoryImpl(
-        gh<_i196.PostsRemoteDataSource>(),
-        gh<_i130.OfflineCache>(),
-        gh<_i130.OfflinePolicy>(),
-        gh<_i130.AppLogger>(),
-        gh<_i130.Clock>(),
+    gh.lazySingleton<_i238.INaturalistApi>(
+      () => birdsDataModule.iNaturalistApi(
+        gh<_i361.Dio>(instanceName: 'publicApis'),
       ),
     );
-    gh.factory<_i1015.SettingsBloc>(
-      () => _i1015.SettingsBloc(
-        gh<_i702.GetSettings>(),
-        gh<_i119.UpdateThemePreference>(),
-        gh<_i652.UpdateLocalePreference>(),
+    gh.lazySingleton<_i238.WikipediaApi>(
+      () => birdsDataModule.wikipediaApi(
+        gh<_i361.Dio>(instanceName: 'publicApis'),
       ),
     );
-    gh.factory<_i856.GetPosts>(
-      () => _i856.GetPosts(gh<_i745.IPostsRepository>()),
+    gh.factory<_i434.GetCatalog>(
+      () => _i434.GetCatalog(gh<_i530.ICatalogRepository>()),
     );
-    gh.factory<_i629.CounterBloc>(
-      () => _i629.CounterBloc(
-        gh<_i947.GetCounter>(),
-        gh<_i677.IncrementCounter>(),
-        gh<_i436.DecrementCounter>(),
+    gh.lazySingleton<_i464.IRecordingRepository>(
+      () => _i481.RecordingRepositoryImpl(
+        gh<_i238.XenoCantoApi>(),
+        gh<_i86.AppConfig>(),
       ),
     );
-    gh.factory<_i28.PostsBloc>(() => _i28.PostsBloc(gh<_i856.GetPosts>()));
+    gh.factory<_i632.CatalogBloc>(
+      () => _i632.CatalogBloc(gh<_i434.GetCatalog>()),
+    );
+    gh.factory<_i202.SettingsBloc>(
+      () => _i202.SettingsBloc(
+        gh<_i618.GetSettings>(),
+        gh<_i970.UpdateThemePreference>(),
+        gh<_i94.UpdateLocalePreference>(),
+      ),
+    );
+    gh.lazySingleton<_i464.ISummaryRepository>(
+      () => _i481.SummaryRepositoryImpl(gh<_i238.WikipediaApi>()),
+    );
+    gh.lazySingleton<_i464.IPhotoRepository>(
+      () => _i481.PhotoRepositoryImpl(gh<_i238.INaturalistApi>()),
+    );
+    gh.factory<_i956.GetRecordings>(
+      () => _i956.GetRecordings(gh<_i464.IRecordingRepository>()),
+    );
+    gh.factory<_i956.GetSummary>(
+      () => _i956.GetSummary(gh<_i464.ISummaryRepository>()),
+    );
+    gh.factory<_i956.GetPhoto>(
+      () => _i956.GetPhoto(gh<_i464.IPhotoRepository>()),
+    );
+    gh.factory<_i114.BirdBloc>(
+      () => _i114.BirdBloc(
+        gh<_i434.GetCatalog>(),
+        gh<_i956.GetRecordings>(),
+        gh<_i956.GetPhoto>(),
+        gh<_i956.GetSummary>(),
+      ),
+    );
     return this;
   }
 }
 
-class _$AppInfoModule extends _i642.AppInfoModule {}
+class _$AppInfoModule extends _i765.AppInfoModule {}
 
-class _$OfflineModule extends _i773.OfflineModule {}
+class _$OfflineModule extends _i1046.OfflineModule {}
 
-class _$SessionModule extends _i1027.SessionModule {}
+class _$SessionModule extends _i191.SessionModule {}
 
-class _$TimeModule extends _i451.TimeModule {}
+class _$TimeModule extends _i285.TimeModule {}
 
-class _$LoggingModule extends _i915.LoggingModule {}
+class _$LoggingModule extends _i706.LoggingModule {}
 
-class _$SettingsDataModule extends _i1040.SettingsDataModule {}
+class _$SettingsDataModule extends _i951.SettingsDataModule {}
 
-class _$ReportingModule extends _i356.ReportingModule {}
+class _$ReportingModule extends _i906.ReportingModule {}
 
-class _$CounterDataModule extends _i105.CounterDataModule {}
+class _$DataErasureModule extends _i405.DataErasureModule {}
 
-class _$NetworkModule extends _i521.NetworkModule {}
+class _$NetworkModule extends _i362.NetworkModule {}
 
-class _$DataErasureModule extends _i814.DataErasureModule {}
-
-class _$PostsDataModule extends _i39.PostsDataModule {}
+class _$BirdsDataModule extends _i167.BirdsDataModule {}

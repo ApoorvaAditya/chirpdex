@@ -1,10 +1,14 @@
 import 'dart:io';
 
+import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:chirpdex/app/not_found_page.dart';
-import 'package:chirpdex/features/counter/domain/failures/counter_failure.dart';
-import 'package:chirpdex/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:chirpdex/features/counter/presentation/pages/counter_view.dart';
+import 'package:chirpdex/features/birds/domain/failures/media_failure.dart';
+import 'package:chirpdex/features/birds/presentation/bloc/bird_bloc.dart';
+import 'package:chirpdex/features/birds/presentation/bloc/catalog_bloc.dart';
+import 'package:chirpdex/features/birds/presentation/pages/bird_view.dart';
+import 'package:chirpdex/features/birds/presentation/pages/browse_view.dart';
+import 'package:chirpdex/features/birds/presentation/pages/family_view.dart';
 import 'package:chirpdex/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:chirpdex/features/settings/domain/entities/app_settings.dart';
 import 'package:chirpdex/features/settings/presentation/bloc/settings_bloc.dart';
@@ -17,11 +21,9 @@ import 'package:material_ui/material_ui.dart';
 
 // The generator lives in tool/, outside this package's lib.
 import '../../tool/pseudo_localizations.dart';
+import '../features/birds/helpers.dart';
 import '../helpers/fixtures.dart';
 import '../helpers/pseudo.dart';
-
-class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
-    implements CounterBloc;
 
 class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
     implements SettingsBloc;
@@ -114,27 +116,91 @@ void main() {
         });
 
         for (final entry in {
-          'loaded': CounterState.loaded(counterOf(123456)),
-          'error': const CounterState.error(CounterFailure.storage()),
+          'families': BrowseMode.families,
+          'A to Z': BrowseMode.alphabetical,
         }.entries) {
-          testWidgets('CounterView (${entry.key})', (tester) async {
-            final bloc = _MockCounterBloc();
+          testWidgets('BrowseView (${entry.key})', (tester) async {
+            final bloc = MockCatalogBloc();
             whenListen(
               bloc,
-              const Stream<CounterState>.empty(),
-              initialState: entry.value,
+              const Stream<CatalogState>.empty(),
+              initialState: CatalogState.ready(
+                catalog: sampleCatalog,
+                query: SearchText.of(''),
+                typed: '',
+                mode: entry.value,
+              ),
             );
             await _pump(
               tester,
-              BlocProvider<CounterBloc>.value(
+              BlocProvider<CatalogBloc>.value(
                 value: bloc,
-                child: const CounterView(),
+                child: const BrowseView(),
               ),
               scale: 2,
               direction: direction,
             );
             expect(tester.takeException(), isNull, reason: 'no overflow');
-            expect(_unlocalized(tester), isEmpty);
+            expect(_unlocalized(tester), everyElement(isIn(_dataTexts)));
+          });
+        }
+
+        testWidgets('FamilyView', (tester) async {
+          final bloc = MockCatalogBloc();
+          whenListen(
+            bloc,
+            const Stream<CatalogState>.empty(),
+            initialState: CatalogState.ready(
+              catalog: sampleCatalog,
+              query: SearchText.of(''),
+              typed: '',
+              mode: BrowseMode.families,
+            ),
+          );
+          await _pump(
+            tester,
+            BlocProvider<CatalogBloc>.value(
+              value: bloc,
+              child: FamilyView(number: owls.number),
+            ),
+            scale: 2,
+            direction: direction,
+          );
+          expect(tester.takeException(), isNull, reason: 'no overflow');
+          expect(_unlocalized(tester), everyElement(isIn(_dataTexts)));
+        });
+
+        for (final entry in {
+          'full': fullPage(),
+          'no key': fullPage(
+            recordings: const MediaSection.failed(MediaFailure.needsKey()),
+          ),
+        }.entries) {
+          testWidgets('BirdView (${entry.key})', (tester) async {
+            final bloc = MockBirdBloc();
+            whenListen(
+              bloc,
+              const Stream<BirdState>.empty(),
+              initialState: BirdState.ready(entry.value),
+            );
+            await _pump(
+              tester,
+              withPictures(
+                BlocProvider<BirdBloc>.value(
+                  value: bloc,
+                  child: const BirdView(),
+                ),
+              ),
+              scale: 2,
+              direction: direction,
+            );
+            await tester.pump(const Duration(milliseconds: 100));
+            expect(tester.takeException(), isNull, reason: 'no overflow');
+            expect(
+              _unlocalized(tester),
+              // Names, places and credits come from the data, not the app.
+              everyElement(isIn(_dataTexts)),
+            );
           });
         }
 
@@ -170,3 +236,20 @@ void main() {
     }
   });
 }
+
+/// Texts shown on screens as the data has them: names of birds and
+/// families, and what sources wrote.
+final Set<String> _dataTexts = {
+  for (final bird in sampleCatalog.species.items) ...[
+    bird.english.value,
+    bird.scientific.value,
+  ],
+  for (final family in sampleCatalog.families.items) ...[
+    family.english.value,
+    family.scientific.value,
+  ],
+  'song · Indiana, United States',
+  'call · Indiana, United States',
+  'other · Indiana, United States',
+  sampleSummary.text.value,
+};

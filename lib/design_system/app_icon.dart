@@ -48,11 +48,11 @@ abstract final class AppIcons {
     sfSymbol: 'minus',
   );
 
-  /// A list of posts.
-  static const AppIcon posts = AppIcon._(
-    material: Icons.article_outlined,
-    cupertino: CupertinoIcons.list_bullet,
-    sfSymbol: 'list.bullet',
+  /// Search.
+  static const AppIcon search = AppIcon._(
+    material: Icons.search,
+    cupertino: CupertinoIcons.search,
+    sfSymbol: 'magnifyingglass',
   );
 
   /// Settings.

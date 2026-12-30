@@ -3,12 +3,14 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:chirpdex/app/app_router.dart';
 import 'package:chirpdex/app/not_found_page.dart';
 import 'package:chirpdex/di/injection.dart';
-import 'package:chirpdex/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:chirpdex/features/counter/presentation/pages/counter_view.dart';
-import 'package:chirpdex/features/counter/presentation/routes/counter_route.dart';
+import 'package:chirpdex/features/birds/presentation/bloc/bird_bloc.dart';
+import 'package:chirpdex/features/birds/presentation/bloc/catalog_bloc.dart';
+import 'package:chirpdex/features/birds/presentation/pages/bird_view.dart';
+import 'package:chirpdex/features/birds/presentation/pages/browse_view.dart';
+import 'package:chirpdex/features/birds/presentation/pages/family_view.dart';
+import 'package:chirpdex/features/birds/presentation/pages/missing_view.dart';
+import 'package:chirpdex/features/birds/presentation/routes/birds_routes.dart';
 import 'package:chirpdex/features/offline_data/presentation/bloc/offline_data_bloc.dart';
-import 'package:chirpdex/features/posts/presentation/bloc/posts_bloc.dart';
-import 'package:chirpdex/features/posts/presentation/pages/posts_page.dart';
 import 'package:chirpdex/features/settings/domain/entities/app_settings.dart';
 import 'package:chirpdex/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:chirpdex/features/settings/presentation/pages/settings_page.dart';
@@ -21,11 +23,10 @@ import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
-    implements CounterBloc;
+class _MockCatalogBloc extends MockBloc<CatalogEvent, CatalogState>
+    implements CatalogBloc;
 
-class _MockPostsBloc extends MockBloc<PostsEvent, PostsState>
-    implements PostsBloc;
+class _MockBirdBloc extends MockBloc<BirdEvent, BirdState> implements BirdBloc;
 
 class _MockOfflineBloc extends MockBloc<OfflineDataEvent, OfflineDataState>
     implements OfflineDataBloc;
@@ -40,10 +41,15 @@ void main() {
     settingsBloc = _MockSettingsBloc();
     when(() => settingsBloc.state)
         .thenReturn(const SettingsState.ready(AppSettings.defaults));
-    final bloc = _MockCounterBloc();
-    when(() => bloc.state).thenReturn(const CounterState.loading());
+    final bloc = _MockCatalogBloc();
+    when(() => bloc.state).thenReturn(const CatalogState.loading());
     getIt
-      ..registerFactory<CounterBloc>(() => bloc)
+      ..registerFactory<CatalogBloc>(() => bloc)
+      ..registerFactory<BirdBloc>(() {
+        final bird = _MockBirdBloc();
+        when(() => bird.state).thenReturn(const BirdState.loading());
+        return bird;
+      })
       ..registerFactory<OfflineDataBloc>(() {
         final offline = _MockOfflineBloc();
         when(() => offline.state).thenReturn(const OfflineDataState.idle());
@@ -74,13 +80,31 @@ void main() {
     );
   }
 
-  test('CounterRoute resolves to the root path', () {
-    expect(const CounterRoute().location, '/');
+  test('BrowseRoute resolves to the root path', () {
+    expect(const BrowseRoute().location, '/');
   });
 
-  testWidgets('starts on the counter screen', (tester) async {
+  testWidgets('starts on the home screen', (tester) async {
     await pumpRouter(tester);
-    expect(find.byType(CounterView), findsOneWidget);
+    expect(find.byType(BrowseView), findsOneWidget);
+  });
+
+  testWidgets('a bird location opens its page', (tester) async {
+    await pumpRouter(tester, initialLocation: '/birds/42');
+    expect(find.byType(BirdView), findsOneWidget);
+  });
+
+  testWidgets('a family location opens it', (tester) async {
+    await pumpRouter(tester, initialLocation: '/families/3');
+    expect(find.byType(FamilyView), findsOneWidget);
+  });
+
+  testWidgets('a number out of range says so', (tester) async {
+    await pumpRouter(tester, initialLocation: '/birds/0');
+    expect(find.text('There is no bird with this number.'), findsOneWidget);
+    await pumpRouter(tester, initialLocation: '/families/0');
+    expect(find.text('There is no family with this number.'), findsOneWidget);
+    expect(find.byType(MissingView), findsOneWidget);
   });
 
   testWidgets('unknown locations show NotFoundPage and can go home', (
@@ -93,19 +117,7 @@ void main() {
     // Not pumpAndSettle: the loading spinner animates forever.
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(CounterView), findsOneWidget);
-  });
-
-  testWidgets('the posts button opens PostsPage', (tester) async {
-    final postsBloc = _MockPostsBloc();
-    when(() => postsBloc.state).thenReturn(const PostsState.empty());
-    getIt.registerFactory<PostsBloc>(() => postsBloc);
-
-    await pumpRouter(tester);
-    await tester.tap(find.byTooltip('Open posts'));
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(PostsPage), findsOneWidget);
+    expect(find.byType(BrowseView), findsOneWidget);
   });
 
   testWidgets('the settings button opens SettingsPage', (tester) async {
@@ -118,7 +130,7 @@ void main() {
 
   group('auth gate', () {
     final policy = AuthRoutePolicy.gated(
-      signInLocation: '/posts',
+      signInLocation: '/settings',
       homeLocation: '/',
     ).getOrElse(() => fail('valid policy'));
 
@@ -127,11 +139,6 @@ void main() {
     ) async {
       when(() => settingsBloc.state)
           .thenReturn(const SettingsState.ready(AppSettings.defaults));
-      getIt.registerFactory<PostsBloc>(() {
-        final posts = _MockPostsBloc();
-        when(() => posts.state).thenReturn(const PostsState.loading());
-        return posts;
-      });
       final router = createAppRouter(
         session: const NoSessionStatus(),
         policy: policy,
@@ -149,8 +156,8 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.byType(CounterView), findsNothing);
-      expect(find.byType(PostsPage), findsOneWidget);
+      expect(find.byType(BrowseView), findsNothing);
+      expect(find.byType(SettingsPage), findsOneWidget);
     });
   });
 }

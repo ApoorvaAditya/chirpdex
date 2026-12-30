@@ -4,74 +4,6 @@
   "@appTitle": {
     "description": "Application name shown in the OS task switcher and browser tab."
   },
-  "counterAppBarTitle": "Counter",
-  "@counterAppBarTitle": {
-    "description": "Title of the counter screen app bar."
-  },
-  "counterValueLabel": "Current value",
-  "@counterValueLabel": {
-    "description": "Caption shown above the counter number."
-  },
-  "counterValue": "{value}",
-  "@counterValue": {
-    "description": "The counter number, formatted for the current locale.",
-    "placeholders": {
-      "value": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterValueSemanticLabel": "Current value: {value}",
-  "@counterValueSemanticLabel": {
-    "description": "Screen reader text for the counter number.",
-    "placeholders": {
-      "value": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterIncrementTooltip": "Increase counter",
-  "@counterIncrementTooltip": {
-    "description": "Tooltip and screen reader label for the increase button."
-  },
-  "counterDecrementTooltip": "Decrease counter",
-  "@counterDecrementTooltip": {
-    "description": "Tooltip and screen reader label for the decrease button."
-  },
-  "counterKeyboardHint": "Use the arrow keys or + and − to change the value",
-  "@counterKeyboardHint": {
-    "description": "Screen reader hint describing keyboard shortcuts on the counter screen."
-  },
-  "counterErrorStorage": "Couldn't access saved data. Please try again.",
-  "@counterErrorStorage": {
-    "description": "Error shown when local storage fails."
-  },
-  "counterErrorCorruptedData": "Saved counter data couldn't be read.",
-  "@counterErrorCorruptedData": {
-    "description": "Error shown when stored counter data is invalid."
-  },
-  "counterErrorBelowMinimum": "The counter can't go below {min}.",
-  "@counterErrorBelowMinimum": {
-    "description": "Error shown when a change would go under the minimum.",
-    "placeholders": {
-      "min": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterErrorAboveMaximum": "The counter can't go above {max}.",
-  "@counterErrorAboveMaximum": {
-    "description": "Error shown when a change would go over the maximum.",
-    "placeholders": {
-      "max": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "loadingSemanticLabel": "Loading",
   "@loadingSemanticLabel": {
     "description": "Screen reader label for loading indicators."
@@ -192,28 +124,6 @@
   "@settingsErrorCorruptedData": {
     "description": "Shown when stored settings are invalid."
   },
-  "postsTitle": "Posts",
-  "@postsTitle": {
-    "description": "Title of the posts screen."
-  },
-  "postsEmpty": "There are no posts yet.",
-  "@postsEmpty": {
-    "description": "Shown when the posts list is empty."
-  },
-  "postsOpenTooltip": "Open posts",
-  "@postsOpenTooltip": {
-    "description": "Tooltip and screen reader label for the posts button."
-  },
-  "postsOfflineNotice": "You're offline. Showing posts saved on {date}.",
-  "@postsOfflineNotice": {
-    "description": "Banner above the posts list when it is a saved copy because the server could not be reached.",
-    "placeholders": {
-      "date": {
-        "type": "DateTime",
-        "format": "yMMMd"
-      }
-    }
-  },
   "offlineDataSection": "Offline data",
   "@offlineDataSection": {
     "description": "Section title on the settings screen for saved copies of data."
@@ -233,5 +143,229 @@
   "offlineDataClearFailed": "Couldn't clear all offline data. Please try again.",
   "@offlineDataClearFailed": {
     "description": "Shown when some saved copies could not be deleted."
+  },
+  "browseTitle": "Chirpdex",
+  "@browseTitle": {
+    "description": "Title of the browse screen."
+  },
+  "browseSearchLabel": "Search birds",
+  "@browseSearchLabel": {
+    "description": "Label of the search field on the browse screen."
+  },
+  "browseSearchHint": "Name, scientific name or family",
+  "@browseSearchHint": {
+    "description": "Hint in the empty search field."
+  },
+  "browseModeLabel": "Browse by",
+  "@browseModeLabel": {
+    "description": "Accessibility label of the control that switches how the list is browsed."
+  },
+  "browseModeFamilies": "Families",
+  "@browseModeFamilies": {
+    "description": "Option: browse the birds by family."
+  },
+  "browseModeAlphabetical": "A to Z",
+  "@browseModeAlphabetical": {
+    "description": "Option: browse every bird from A to Z."
+  },
+  "browseNoResults": "No birds match “{query}”.",
+  "@browseNoResults": {
+    "description": "Shown when a search finds nothing.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "browseResultCount": "{count, plural, =1{1 bird} other{{count} birds}}",
+  "@browseResultCount": {
+    "description": "How many birds a search found.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "catalogErrorUnreadable": "The bird list could not be read.",
+  "@catalogErrorUnreadable": {
+    "description": "Error when the bundled bird list is missing or broken."
+  },
+  "catalogErrorInvalid": "The bird list holds no usable birds.",
+  "@catalogErrorInvalid": {
+    "description": "Error when the bundled bird list has no usable entries."
+  },
+  "familySpeciesCount": "{count, plural, =1{1 species} other{{count} species}}",
+  "@familySpeciesCount": {
+    "description": "How many species a family has in the list.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "familyNotFound": "There is no family with this number.",
+  "@familyNotFound": {
+    "description": "Shown when a family address has an unknown number."
+  },
+  "dexLabel": "No. {digits}",
+  "@dexLabel": {
+    "description": "A bird's catalogue number in Chirpdex, such as No. 00042. The digits are an identifier, not a quantity.",
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "birdNotFound": "There is no bird with this number.",
+  "@birdNotFound": {
+    "description": "Shown when a bird address has an unknown number."
+  },
+  "birdOpenSemanticLabel": "{name}, number {digits}",
+  "@birdOpenSemanticLabel": {
+    "description": "Screen reader text of a bird tile.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "laneSongs": "Songs",
+  "@laneSongs": {
+    "description": "Title of the songs lane on a bird page."
+  },
+  "laneCalls": "Calls",
+  "@laneCalls": {
+    "description": "Title of the calls lane on a bird page."
+  },
+  "laneOther": "Other sounds",
+  "@laneOther": {
+    "description": "Title of the lane for drumming, wing sounds and other sounds."
+  },
+  "laneCount": "{count, plural, =1{1 recording} other{{count} recordings}}",
+  "@laneCount": {
+    "description": "How many recordings a lane holds.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "recordingsLoading": "Loading recordings",
+  "@recordingsLoading": {
+    "description": "Screen reader text while recordings load."
+  },
+  "recordingsNone": "xeno-canto has no recordings of this bird yet.",
+  "@recordingsNone": {
+    "description": "Shown when a bird has no recordings."
+  },
+  "recordingsNeedKey": "Recordings need a xeno-canto API key, and this build has none.",
+  "@recordingsNeedKey": {
+    "description": "Shown when the app was built without a xeno-canto key."
+  },
+  "recordingQuality": "Quality {grade}",
+  "@recordingQuality": {
+    "description": "xeno-canto's quality rating of a recording, A to E.",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "recordingUnrated": "Not rated",
+  "@recordingUnrated": {
+    "description": "A recording without a quality rating."
+  },
+  "recordingLength": "{minutes}:{seconds}",
+  "@recordingLength": {
+    "description": "Length of a recording, minutes and two-digit seconds.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "recordingCredit": "{recordist} · {licence} · {catalogue}",
+  "@recordingCredit": {
+    "description": "Credit line of a recording, as its licence asks: who recorded it, the licence and the catalogue number.",
+    "placeholders": {
+      "recordist": {
+        "type": "String"
+      },
+      "licence": {
+        "type": "String"
+      },
+      "catalogue": {
+        "type": "String"
+      }
+    }
+  },
+  "sonogramSemanticLabel": "Sonogram of a {lane} recording",
+  "@sonogramSemanticLabel": {
+    "description": "Screen reader text of a recording's sonogram picture.",
+    "placeholders": {
+      "lane": {
+        "type": "String"
+      }
+    }
+  },
+  "photoSemanticLabel": "Photo of a {name}",
+  "@photoSemanticLabel": {
+    "description": "Screen reader text of a bird's photo.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoCredit": "Photo {credit}",
+  "@photoCredit": {
+    "description": "Credit line under a bird's photo; the credit is iNaturalist's text, such as (c) Name, some rights reserved (CC BY-NC).",
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "photoUnavailable": "No photo",
+  "@photoUnavailable": {
+    "description": "Shown in place of a photo when there is none to show."
+  },
+  "aboutTitle": "About",
+  "@aboutTitle": {
+    "description": "Title of the description section of a bird page."
+  },
+  "aboutSource": "From Wikipedia · CC BY-SA",
+  "@aboutSource": {
+    "description": "Source and licence line under a bird's description."
+  },
+  "aboutNone": "Wikipedia has no article on this bird.",
+  "@aboutNone": {
+    "description": "Shown when there is no description."
+  },
+  "aboutLoading": "Loading the description",
+  "@aboutLoading": {
+    "description": "Screen reader text while the description loads."
+  },
+  "birdHeaderLine": "No. {digits} · {family}",
+  "@birdHeaderLine": {
+    "description": "Line above a bird's name: its catalogue number and its family's scientific name.",
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      },
+      "family": {
+        "type": "String"
+      }
+    }
   }
 }
