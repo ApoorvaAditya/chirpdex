@@ -6,3 +6,7 @@ useDefault = true
 [[allowlists]]
 description = "A made-up Supabase key in the tests of app_supabase"
 regexes = ['''^sb_publishable_abc123$''']
+
+[[allowlists]]
+description = "Made-up xeno-canto keys in the tests of AppConfig and the recordings repository"
+regexes = ['''^(abc123def456|abcdef123456)$''']
