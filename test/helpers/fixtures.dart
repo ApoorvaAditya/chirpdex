@@ -62,6 +62,3 @@ final Catalog sampleCatalog = Catalog.create(
   families: [owls, cardinals],
   species: [greatHornedOwl, tawnyOwl, northernCardinal],
 ).getOrElse(() => fail('sample catalog is valid'));
-
-/// `Some` of a value, for expectations.
-Option<T> some<T>(T value) => Some(value);

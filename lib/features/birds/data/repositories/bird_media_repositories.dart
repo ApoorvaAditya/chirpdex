@@ -116,9 +116,8 @@ final class SummaryRepositoryImpl implements ISummaryRepository {
     () => _api.summary(bird.value.replaceAll(' ', '_')),
   )) {
     Right(value: final Map<String, dynamic> json) => right(
-      Option.tryCatch(
-        () => WikiSummaryDto.fromJson(json),
-      ).flatMap(MediaMapping.summary),
+      Option.tryCatch(() => WikiSummaryDto.fromJson(json))
+          .flatMap(MediaMapping.summary),
     ),
     Right() => right(const None()),
     Left(value: NetworkNotFound()) => right(const None()),

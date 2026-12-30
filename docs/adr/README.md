@@ -21,6 +21,7 @@ Short records of the decisions this template is built on: what the situation was
 | 15 | [Desktop updates from a static HTTPS feed](0015-desktop-updates-from-a-static-https-feed.md) |
 | 16 | [Menus, alerts and wheels are Flutter's own](0016-menus-alerts-and-wheels-are-flutters-own.md) |
 | 17 | [Pages on sheets are an opt-in package](0017-pages-on-sheets-are-an-opt-in-package.md) |
+| 18 | [Birds come from public APIs called by the app, the list is bundled](0018-birds-come-from-public-apis-called-by-the-app.md) |
 
 ## Adding one
 

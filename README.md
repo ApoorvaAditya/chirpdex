@@ -1,3 +1,20 @@
+# Chirpdex
+
+A personal app for browsing and learning the world's bird songs and calls.
+Search every bird by name, browse by family or from A to Z, and open a bird
+to see its songs and calls in separate lanes, each recording with its
+sonogram, plus a photo and a short description. No accounts and no backend:
+the app calls xeno-canto, iNaturalist and Wikipedia directly. iPhone,
+Android and web.
+
+The bird list and the APIs are described in
+[`docs/bird-data.md`](docs/bird-data.md); recordings need a xeno-canto key
+(see [`config/README.md`](config/README.md)).
+
+Built on the Flutter template below.
+
+---
+
 # Flutter template
 
 A Flutter app template built on Domain-Driven Design and Clean Architecture,
@@ -20,7 +37,7 @@ coding agents). This page is the quick start.
 | Config | `config/<env>.json` validated at startup, native flavors (Android, iOS, macOS) |
 | Observability | Logger, Sentry (off unless a DSN is set), obfuscated release builds with symbol upload |
 | UI | Material 3 theming (light, dark, high contrast), **Liquid Glass** controls on iOS/macOS 26+, accessibility and i18n (en, es) as first-class rules |
-| Reference features | `counter` (local data), `settings` (theme, language, clear offline data), `posts` (remote data with an offline fallback to the last saved copy) |
+| Features | `birds` (bird list, search, family and bird pages, public media APIs), `settings` (theme, language, clear offline data) |
 | Tests | Unit, bloc, widget, accessibility, goldens, headless end-to-end; **100% line coverage enforced** |
 | Tooling | Mason brick for new features, app rename script, release build script, flavor and icon generators |
 | Optional packages | Twenty-six opt-in packages in `packages/` (below) |

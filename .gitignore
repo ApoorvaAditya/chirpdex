@@ -46,3 +46,6 @@ app.*.map.json
 # Golden test failure artifacts. Only the pictures: `domain/failures/` holds
 # source code.
 **/failures/*.png
+
+# Build-time secrets (the xeno-canto key). See config/README.md.
+config/secrets.json

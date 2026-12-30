@@ -130,4 +130,34 @@ void main() {
       );
     }
   });
+
+  test('a xeno-canto key is optional, validated and never echoed', () {
+    final none = AppConfig.parse(
+      appEnv: '',
+      apiBaseUrl: '',
+      sentryDsn: '',
+    ).getOrElse((f) => fail('$f'));
+    expect(none.xenoCantoKey, const None());
+
+    final some = AppConfig.parse(
+      appEnv: '',
+      apiBaseUrl: '',
+      sentryDsn: '',
+      xenoCantoKey: 'abc123def456',
+    ).getOrElse((f) => fail('$f'));
+    expect(some.xenoCantoKey.map((k) => k.value), const Some('abc123def456'));
+    expect('${some.xenoCantoKey}', isNot(contains('abc123def456')));
+
+    expect(
+      AppConfig.parse(
+        appEnv: '',
+        apiBaseUrl: '',
+        sentryDsn: '',
+        xenoCantoKey: 'not a key!',
+      ),
+      left<ConfigFailure, AppConfig>(
+        const ConfigFailure.invalid('XENO_CANTO_API_KEY', '<redacted>'),
+      ),
+    );
+  });
 }
