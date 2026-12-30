@@ -1,14 +1,14 @@
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/features/counter/application/decrement_counter.dart';
+import 'package:chirpdex/features/counter/application/get_counter.dart';
+import 'package:chirpdex/features/counter/application/increment_counter.dart';
+import 'package:chirpdex/features/counter/domain/entities/counter.dart';
+import 'package:chirpdex/features/counter/domain/failures/counter_failure.dart';
+import 'package:chirpdex/features/counter/domain/repositories/i_counter_repository.dart';
+import 'package:chirpdex/features/counter/domain/value_objects/counter_value.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/features/counter/application/decrement_counter.dart';
-import 'package:template/features/counter/application/get_counter.dart';
-import 'package:template/features/counter/application/increment_counter.dart';
-import 'package:template/features/counter/domain/entities/counter.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/domain/repositories/i_counter_repository.dart';
-import 'package:template/features/counter/domain/value_objects/counter_value.dart';
 
 import '../../../helpers/fixtures.dart';
 

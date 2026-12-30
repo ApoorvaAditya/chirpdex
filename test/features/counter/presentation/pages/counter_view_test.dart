@@ -1,15 +1,15 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:chirpdex/features/counter/domain/failures/counter_failure.dart';
+import 'package:chirpdex/features/counter/domain/value_objects/counter_value.dart';
+import 'package:chirpdex/features/counter/presentation/bloc/counter_bloc.dart';
+import 'package:chirpdex/features/counter/presentation/pages/counter_view.dart';
+import 'package:chirpdex/theme/app_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/domain/value_objects/counter_value.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:template/features/counter/presentation/pages/counter_view.dart';
-import 'package:template/theme/app_theme.dart';
 
 import '../../../../helpers/fixtures.dart';
 import '../../../../helpers/pump_app.dart';

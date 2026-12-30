@@ -1,6 +1,6 @@
 {
-    "name": "template",
-    "short_name": "template",
+    "name": "Chirpdex",
+    "short_name": "Chirpdex",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#3F51B5",

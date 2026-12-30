@@ -1,9 +1,9 @@
+import 'package:chirpdex/features/settings/domain/failures/settings_failure.dart';
+import 'package:chirpdex/features/settings/domain/value_objects/app_language.dart';
+import 'package:chirpdex/features/settings/domain/value_objects/locale_preference.dart';
+import 'package:chirpdex/features/settings/domain/value_objects/theme_preference.dart';
+import 'package:chirpdex/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/features/settings/domain/failures/settings_failure.dart';
-import 'package:template/features/settings/domain/value_objects/app_language.dart';
-import 'package:template/features/settings/domain/value_objects/locale_preference.dart';
-import 'package:template/features/settings/domain/value_objects/theme_preference.dart';
-import 'package:template/l10n/l10n.dart';
 
 /// Flutter-side mapping of [ThemePreference].
 extension ThemePreferencePresentation on ThemePreference {

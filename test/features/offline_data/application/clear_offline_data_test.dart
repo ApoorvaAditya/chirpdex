@@ -1,8 +1,8 @@
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/features/offline_data/application/clear_offline_data.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/features/offline_data/application/clear_offline_data.dart';
 
 class _MockCache extends Mock implements OfflineCache;
 

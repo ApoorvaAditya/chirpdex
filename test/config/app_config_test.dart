@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/config/app_config.dart';
+import 'package:chirpdex/config/config_failure.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:template/config/app_config.dart';
-import 'package:template/config/config_failure.dart';
 
 import '../helpers/fixtures.dart';
 

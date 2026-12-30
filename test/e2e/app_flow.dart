@@ -1,10 +1,10 @@
+import 'package:chirpdex/app/app.dart';
+import 'package:chirpdex/bootstrap.dart';
 import 'package:cupertino_native_better/cupertino_native_better.dart'
     show CNButton, CNSegmentedControl;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/app/app.dart';
-import 'package:template/bootstrap.dart';
 
 /// Registers the end-to-end flow: start the real app (real DI, real storage),
 /// change theme and language in settings, change the counter, restore.

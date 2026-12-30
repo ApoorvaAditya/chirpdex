@@ -1,8 +1,8 @@
+import 'package:chirpdex/design_system/adaptive_buttons.dart';
+import 'package:chirpdex/features/counter/presentation/routes/counter_route.dart';
+import 'package:chirpdex/l10n/l10n.dart';
+import 'package:chirpdex/theme/theme_context.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/adaptive_buttons.dart';
-import 'package:template/features/counter/presentation/routes/counter_route.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/theme_context.dart';
 
 /// Shown for unknown routes (bad deep links, typed web URLs) instead of a
 /// crash or blank screen.

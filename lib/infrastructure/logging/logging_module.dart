@@ -1,9 +1,9 @@
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/config/app_config.dart';
+import 'package:chirpdex/infrastructure/logging/console_app_logger.dart';
+import 'package:chirpdex/infrastructure/logging/crash_reporting_app_logger.dart';
 import 'package:injectable/injectable.dart';
 import 'package:logger/logger.dart' as pkg;
-import 'package:template/config/app_config.dart';
-import 'package:template/infrastructure/logging/console_app_logger.dart';
-import 'package:template/infrastructure/logging/crash_reporting_app_logger.dart';
 
 /// Wires the app's [AppLogger].
 ///

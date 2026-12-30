@@ -1,19 +1,19 @@
 import 'dart:io';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:chirpdex/app/not_found_page.dart';
+import 'package:chirpdex/features/counter/domain/failures/counter_failure.dart';
+import 'package:chirpdex/features/counter/presentation/bloc/counter_bloc.dart';
+import 'package:chirpdex/features/counter/presentation/pages/counter_view.dart';
+import 'package:chirpdex/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:chirpdex/features/settings/domain/entities/app_settings.dart';
+import 'package:chirpdex/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:chirpdex/features/settings/presentation/pages/settings_page.dart';
+import 'package:chirpdex/l10n/l10n.dart';
+import 'package:chirpdex/theme/app_theme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/app/not_found_page.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:template/features/counter/presentation/pages/counter_view.dart';
-import 'package:template/features/offline_data/presentation/bloc/offline_data_bloc.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/presentation/bloc/settings_bloc.dart';
-import 'package:template/features/settings/presentation/pages/settings_page.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/app_theme.dart';
 
 // The generator lives in tool/, outside this package's lib.
 import '../../tool/pseudo_localizations.dart';

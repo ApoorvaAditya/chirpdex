@@ -1,14 +1,14 @@
 import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
+import 'package:chirpdex/features/offline_data/application/clear_offline_data.dart';
+import 'package:chirpdex/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:chirpdex/features/offline_data/presentation/widgets/offline_data_section.dart';
+import 'package:chirpdex/theme/app_theme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/features/offline_data/application/clear_offline_data.dart';
-import 'package:template/features/offline_data/presentation/bloc/offline_data_bloc.dart';
-import 'package:template/features/offline_data/presentation/widgets/offline_data_section.dart';
-import 'package:template/theme/app_theme.dart';
 
 import '../../../helpers/pump_app.dart';
 

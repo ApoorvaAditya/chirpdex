@@ -1,11 +1,11 @@
 import 'package:app_core/app_core.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:chirpdex/features/posts/application/get_posts.dart';
+import 'package:chirpdex/features/posts/domain/entities/post.dart';
+import 'package:chirpdex/features/posts/domain/failures/posts_failure.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/features/posts/application/get_posts.dart';
-import 'package:template/features/posts/domain/entities/post.dart';
-import 'package:template/features/posts/domain/failures/posts_failure.dart';
 
 part 'posts_bloc.freezed.dart';
 part 'posts_event.dart';

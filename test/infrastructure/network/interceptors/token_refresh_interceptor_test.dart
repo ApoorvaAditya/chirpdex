@@ -3,11 +3,11 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/infrastructure/network/interceptors/token_refresh_interceptor.dart';
+import 'package:chirpdex/infrastructure/network/no_token_refresher.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:template/infrastructure/network/interceptors/token_refresh_interceptor.dart';
-import 'package:template/infrastructure/network/no_token_refresher.dart';
 
 AccessToken token(String value) =>
     AccessToken.create(value).getOrElse((f) => fail('$f'));

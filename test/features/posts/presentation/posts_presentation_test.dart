@@ -1,18 +1,18 @@
 import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
+import 'package:chirpdex/di/injection.dart';
+import 'package:chirpdex/features/posts/application/get_posts.dart';
+import 'package:chirpdex/features/posts/domain/entities/post.dart';
+import 'package:chirpdex/features/posts/domain/failures/posts_failure.dart';
+import 'package:chirpdex/features/posts/presentation/bloc/posts_bloc.dart';
+import 'package:chirpdex/features/posts/presentation/pages/posts_page.dart';
+import 'package:chirpdex/features/posts/presentation/pages/posts_view.dart';
+import 'package:chirpdex/theme/app_theme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/di/injection.dart';
-import 'package:template/features/posts/application/get_posts.dart';
-import 'package:template/features/posts/domain/entities/post.dart';
-import 'package:template/features/posts/domain/failures/posts_failure.dart';
-import 'package:template/features/posts/presentation/bloc/posts_bloc.dart';
-import 'package:template/features/posts/presentation/pages/posts_page.dart';
-import 'package:template/features/posts/presentation/pages/posts_view.dart';
-import 'package:template/theme/app_theme.dart';
 
 import '../../../helpers/pump_app.dart';
 import '../helpers.dart';

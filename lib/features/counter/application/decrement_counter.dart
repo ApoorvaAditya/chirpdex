@@ -1,10 +1,10 @@
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/features/counter/application/update_counter.dart';
+import 'package:chirpdex/features/counter/domain/entities/counter.dart';
+import 'package:chirpdex/features/counter/domain/failures/counter_failure.dart';
+import 'package:chirpdex/features/counter/domain/repositories/i_counter_repository.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/features/counter/application/update_counter.dart';
-import 'package:template/features/counter/domain/entities/counter.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/domain/repositories/i_counter_repository.dart';
 
 /// Decreases the saved counter by one.
 @injectable

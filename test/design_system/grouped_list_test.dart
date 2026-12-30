@@ -1,8 +1,8 @@
+import 'package:chirpdex/design_system/app_icon.dart';
+import 'package:chirpdex/design_system/grouped_list.dart';
+import 'package:chirpdex/theme/app_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/app_icon.dart';
-import 'package:template/design_system/grouped_list.dart';
-import 'package:template/theme/app_theme.dart';
 
 import '../helpers/pump_app.dart';
 

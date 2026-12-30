@@ -1,13 +1,13 @@
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/design_system/adaptive_date_picker.dart';
+import 'package:chirpdex/l10n/l10n.dart';
+import 'package:chirpdex/theme/app_theme.dart';
 import 'package:cupertino_native_better/cupertino_native_better.dart'
     show CNButton;
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoDatePicker;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/adaptive_date_picker.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/app_theme.dart';
 
 void main() {
   CalendarDate day(int year, [int month = 1, int day = 1]) =>

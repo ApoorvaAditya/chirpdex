@@ -2,13 +2,13 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/config/app_config.dart';
+import 'package:chirpdex/infrastructure/network/network_module.dart';
+import 'package:chirpdex/infrastructure/network/no_token_refresher.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/config/app_config.dart';
-import 'package:template/infrastructure/network/network_module.dart';
-import 'package:template/infrastructure/network/no_token_refresher.dart';
 
 class _MockTokens extends Mock implements AccessTokenProvider;
 

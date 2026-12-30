@@ -2,5 +2,5 @@
 #include "Generated.xcconfig"
 
 ASSET_PREFIX=production
-BUNDLE_NAME=Template
-BUNDLE_DISPLAY_NAME=Template
+BUNDLE_NAME=Chirpdex
+BUNDLE_DISPLAY_NAME=Chirpdex

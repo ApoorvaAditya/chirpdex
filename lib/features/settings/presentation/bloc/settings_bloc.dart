@@ -1,16 +1,16 @@
 import 'package:app_core/app_core.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:chirpdex/features/settings/application/get_settings.dart';
+import 'package:chirpdex/features/settings/application/update_locale_preference.dart';
+import 'package:chirpdex/features/settings/application/update_theme_preference.dart';
+import 'package:chirpdex/features/settings/domain/entities/app_settings.dart';
+import 'package:chirpdex/features/settings/domain/failures/settings_failure.dart';
+import 'package:chirpdex/features/settings/domain/value_objects/locale_preference.dart';
+import 'package:chirpdex/features/settings/domain/value_objects/theme_preference.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/features/settings/application/get_settings.dart';
-import 'package:template/features/settings/application/update_locale_preference.dart';
-import 'package:template/features/settings/application/update_theme_preference.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/failures/settings_failure.dart';
-import 'package:template/features/settings/domain/value_objects/locale_preference.dart';
-import 'package:template/features/settings/domain/value_objects/theme_preference.dart';
 
 part 'settings_bloc.freezed.dart';
 part 'settings_event.dart';

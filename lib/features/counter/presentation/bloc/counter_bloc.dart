@@ -1,13 +1,13 @@
 import 'package:app_core/app_core.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:chirpdex/features/counter/application/decrement_counter.dart';
+import 'package:chirpdex/features/counter/application/get_counter.dart';
+import 'package:chirpdex/features/counter/application/increment_counter.dart';
+import 'package:chirpdex/features/counter/domain/entities/counter.dart';
+import 'package:chirpdex/features/counter/domain/failures/counter_failure.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/features/counter/application/decrement_counter.dart';
-import 'package:template/features/counter/application/get_counter.dart';
-import 'package:template/features/counter/application/increment_counter.dart';
-import 'package:template/features/counter/domain/entities/counter.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
 
 part 'counter_bloc.freezed.dart';
 part 'counter_event.dart';

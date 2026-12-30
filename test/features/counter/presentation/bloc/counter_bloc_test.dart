@@ -1,13 +1,13 @@
 import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
+import 'package:chirpdex/features/counter/application/decrement_counter.dart';
+import 'package:chirpdex/features/counter/application/get_counter.dart';
+import 'package:chirpdex/features/counter/application/increment_counter.dart';
+import 'package:chirpdex/features/counter/domain/failures/counter_failure.dart';
+import 'package:chirpdex/features/counter/presentation/bloc/counter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/features/counter/application/decrement_counter.dart';
-import 'package:template/features/counter/application/get_counter.dart';
-import 'package:template/features/counter/application/increment_counter.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
 
 import '../../../../helpers/fixtures.dart';
 

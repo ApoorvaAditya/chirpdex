@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
+import 'package:chirpdex/app/app.dart';
+import 'package:chirpdex/di/injection.dart';
+import 'package:chirpdex/features/counter/presentation/bloc/counter_bloc.dart';
+import 'package:chirpdex/features/settings/domain/entities/app_settings.dart';
+import 'package:chirpdex/features/settings/domain/value_objects/theme_preference.dart';
+import 'package:chirpdex/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:chirpdex/infrastructure/session/no_session_status.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/app/app.dart';
-import 'package:template/di/injection.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/value_objects/theme_preference.dart';
-import 'package:template/features/settings/presentation/bloc/settings_bloc.dart';
-import 'package:template/infrastructure/session/no_session_status.dart';
 
 import '../features/settings/helpers.dart';
 

@@ -1,13 +1,13 @@
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/features/counter/data/datasources/counter_local_data_source.dart';
+import 'package:chirpdex/features/counter/data/models/counter_model.dart';
+import 'package:chirpdex/features/counter/data/repositories/counter_repository_impl.dart';
+import 'package:chirpdex/features/counter/domain/entities/counter.dart';
+import 'package:chirpdex/features/counter/domain/failures/counter_failure.dart';
+import 'package:chirpdex/features/counter/domain/value_objects/counter_id.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/features/counter/data/datasources/counter_local_data_source.dart';
-import 'package:template/features/counter/data/models/counter_model.dart';
-import 'package:template/features/counter/data/repositories/counter_repository_impl.dart';
-import 'package:template/features/counter/domain/entities/counter.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/domain/value_objects/counter_id.dart';
 
 import '../../../../helpers/fixtures.dart';
 

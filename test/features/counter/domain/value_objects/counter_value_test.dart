@@ -1,8 +1,8 @@
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/features/counter/domain/value_objects/counter_value.dart';
 import 'package:dartproptest/dartproptest.dart' show Gen, forAll;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:template/features/counter/domain/value_objects/counter_value.dart';
 
 import '../../../../helpers/fixtures.dart';
 

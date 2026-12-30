@@ -1,15 +1,15 @@
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/app/app_router.dart';
+import 'package:chirpdex/app/stream_refresh_listenable.dart';
+import 'package:chirpdex/di/injection.dart';
+import 'package:chirpdex/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:chirpdex/features/settings/presentation/l10n/settings_presentation.dart';
+import 'package:chirpdex/l10n/l10n.dart';
+import 'package:chirpdex/theme/app_theme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/app/app_router.dart';
-import 'package:template/app/stream_refresh_listenable.dart';
-import 'package:template/di/injection.dart';
-import 'package:template/features/settings/presentation/bloc/settings_bloc.dart';
-import 'package:template/features/settings/presentation/l10n/settings_presentation.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/app_theme.dart';
 
 /// Root widget: app-wide settings, theme, localization and routing.
 class App extends HookWidget {

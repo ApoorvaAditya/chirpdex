@@ -1,4 +1,4 @@
-package com.template.template
+package com.apoorvaaditya.chirpdex
 
 import io.flutter.embedding.android.FlutterActivity
 
