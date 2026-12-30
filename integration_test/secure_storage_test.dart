@@ -1,8 +1,8 @@
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/infrastructure/storage/flutter_secure_storage_impl.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:template/infrastructure/storage/flutter_secure_storage_impl.dart';
 
 /// The real platform keystore (Keychain, Keystore, libsecret, ...): write,
 /// read, delete and clear a secret. Device-only; the unit tests mock the

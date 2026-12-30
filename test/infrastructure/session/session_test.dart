@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/app/stream_refresh_listenable.dart';
+import 'package:chirpdex/infrastructure/session/no_session_status.dart';
+import 'package:chirpdex/infrastructure/session/session_data_cleaner.dart';
+import 'package:chirpdex/infrastructure/session/session_module.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/app/stream_refresh_listenable.dart';
-import 'package:template/infrastructure/session/no_session_status.dart';
-import 'package:template/infrastructure/session/session_data_cleaner.dart';
-import 'package:template/infrastructure/session/session_module.dart';
 
 class _MockEraser extends Mock implements LocalDataEraser;
 

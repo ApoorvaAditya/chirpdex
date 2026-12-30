@@ -1,8 +1,8 @@
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/infrastructure/network/connectivity_plus_service.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/infrastructure/network/connectivity_plus_service.dart';
 
 class _MockConnectivity extends Mock implements Connectivity;
 

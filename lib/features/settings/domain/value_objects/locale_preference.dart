@@ -1,5 +1,5 @@
+import 'package:chirpdex/features/settings/domain/value_objects/app_language.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:template/features/settings/domain/value_objects/app_language.dart';
 
 part 'locale_preference.freezed.dart';
 

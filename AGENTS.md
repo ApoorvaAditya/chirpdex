@@ -91,8 +91,13 @@ lib/
     └── presentation/{bloc,pages,widgets,routes,l10n}/
 ```
 
-Reference features: `counter` (local data, value-object rules) and `settings`
-(app-wide theme/language, consumed by the `App` root).
+Features: `birds` (the bundled bird list from `assets/taxonomy/birds.json`,
+browse and search, family and bird pages, recordings from xeno-canto, photos
+from iNaturalist and descriptions from Wikipedia) and `settings` (app-wide
+theme/language, consumed by the `App` root). The template's `counter` and
+`posts` examples were removed; `posts` (remote data with an offline fallback)
+is still in `flutter_app_template`. See `docs/bird-data.md` for the bird list
+and the APIs.
 
 ## Layers
 
@@ -662,7 +667,8 @@ fvm flutter test
 
 ## Remote data reference: `posts`
 
-`lib/features/posts` is the pattern for server data: a Retrofit client behind
+`flutter_app_template`'s `lib/features/posts` is the pattern for server data
+(removed here; the `birds` feature follows it for the public APIs): a Retrofit client behind
 a data-source interface, `guardNetwork` mapping every error, DTOs that decode
 to `Option`/`Either` (`toDomain()`), a failure wrapping `NetworkFailure`, a
 bloc with explicit loading, empty, loaded and error states with retry, and

@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:app_core/app_core.dart';
 import 'package:app_core/testing.dart';
+import 'package:chirpdex/infrastructure/logging/console_app_logger.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logger/logger.dart' as pkg;
 import 'package:mocktail/mocktail.dart';
-import 'package:template/infrastructure/logging/console_app_logger.dart';
 
 class _MockLogger extends Mock implements pkg.Logger;
 

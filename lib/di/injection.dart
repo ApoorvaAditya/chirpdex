@@ -1,7 +1,7 @@
+import 'package:chirpdex/config/app_config.dart';
+import 'package:chirpdex/di/injection.config.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/config/app_config.dart';
-import 'package:template/di/injection.config.dart';
 
 /// Global service locator. Only the composition root (bootstrap, pages that
 /// create blocs) should read from it; everything else gets constructor

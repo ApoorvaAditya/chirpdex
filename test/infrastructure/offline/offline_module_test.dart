@@ -1,9 +1,9 @@
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/infrastructure/offline/offline_module.dart';
+import 'package:chirpdex/infrastructure/storage/app_storage_namespace.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/infrastructure/offline/offline_module.dart';
-import 'package:template/infrastructure/storage/app_storage_namespace.dart';
 
 class _MockStorage extends Mock implements KeyValueStorage;
 

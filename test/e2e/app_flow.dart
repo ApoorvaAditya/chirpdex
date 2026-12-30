@@ -1,13 +1,14 @@
+import 'package:chirpdex/app/app.dart';
+import 'package:chirpdex/bootstrap.dart';
 import 'package:cupertino_native_better/cupertino_native_better.dart'
     show CNButton, CNSegmentedControl;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/app/app.dart';
-import 'package:template/bootstrap.dart';
 
 /// Registers the end-to-end flow: start the real app (real DI, real storage),
-/// change theme and language in settings, change the counter, restore.
+/// change theme and language in settings, find a bird and open its page,
+/// restore the settings.
 ///
 /// Shared by the device run (`integration_test/app_test.dart`) and the
 /// headless run (`test/e2e/app_flow_headless_test.dart`). The binding must
@@ -18,7 +19,7 @@ import 'package:template/bootstrap.dart';
 /// The flow is independent of the device language and of values left over
 /// from earlier runs.
 void defineAppFlowTest({VoidCallback? beforeStart}) {
-  testWidgets('settings apply app-wide and the counter persists changes', (
+  testWidgets('settings apply app-wide and a bird page opens from search', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
@@ -33,7 +34,7 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
     FlutterError.onError = flutterOnError;
     PlatformDispatcher.instance.onError = platformOnError;
     ErrorWidget.builder = errorWidgetBuilder;
-    // Settings and the counter load through real disk I/O, which
+    // Settings and the bird list load through real disk I/O, which
     // pumpAndSettle does not wait for.
     await tester.pumpUntilFound(buttonLabelled('Open settings'));
 
@@ -53,18 +54,23 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
     // Waits for the route transition to finish.
     await tester.pumpAndSettle();
 
-    // Increment whatever value an earlier run left behind.
-    int currentValue() {
-      final label = tester
-          .getSemantics(find.bySemanticsLabel(RegExp('^Current value: ')))
-          .label;
-      return int.parse(label.replaceAll(RegExp('[^0-9]'), ''));
-    }
-
-    final before = currentValue();
-    await tester.pressButton('Increase counter');
-    await tester.pumpUntil(() => currentValue() == before + 1);
-    expect(currentValue(), before + 1);
+    // Browse A to Z, then search for the cardinal and open its page. It
+    // has no recordings: the test build has no xeno-canto key.
+    await tester.pumpUntilFound(find.text('A to Z'));
+    await tester.selectSegment('A to Z');
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'northern cardinal');
+    await tester.pumpAndSettle();
+    expect(find.text('1 bird'), findsOneWidget);
+    await tester.tap(find.text('Northern Cardinal'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpUntilFound(find.text('Cardinalis cardinalis'));
+    await tester.pumpUntilFound(
+      find.textContaining('Recordings need a xeno-canto API key'),
+    );
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     // Leave the device as we found it: follow the system again.
     await tester.pressButton('Open settings');
@@ -112,13 +118,16 @@ extension on WidgetTester {
   /// on Apple platforms (invoked directly, like [pressButton]), Material
   /// `SegmentedButton` text elsewhere.
   Future<void> selectSegment(String label) async {
+    // The one that shows the label; an earlier screen's control may still
+    // be in the tree below the current one.
     final native = find
         .byType(CNSegmentedControl)
         .evaluate()
         .map((e) => e.widget)
-        .whereType<CNSegmentedControl>();
+        .whereType<CNSegmentedControl>()
+        .where((control) => control.labels.contains(label));
     if (native.isNotEmpty) {
-      final control = native.first;
+      final control = native.last;
       control.onValueChanged(control.labels.indexOf(label));
       await pump();
     } else {

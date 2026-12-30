@@ -98,74 +98,8 @@ abstract class AppLocalizations {
   /// Application name shown in the OS task switcher and browser tab.
   ///
   /// In en, this message translates to:
-  /// **'DDD Template'**
+  /// **'Chirpdex'**
   String get appTitle;
-
-  /// Title of the counter screen app bar.
-  ///
-  /// In en, this message translates to:
-  /// **'Counter'**
-  String get counterAppBarTitle;
-
-  /// Caption shown above the counter number.
-  ///
-  /// In en, this message translates to:
-  /// **'Current value'**
-  String get counterValueLabel;
-
-  /// The counter number, formatted for the current locale.
-  ///
-  /// In en, this message translates to:
-  /// **'{value}'**
-  String counterValue(int value);
-
-  /// Screen reader text for the counter number.
-  ///
-  /// In en, this message translates to:
-  /// **'Current value: {value}'**
-  String counterValueSemanticLabel(int value);
-
-  /// Tooltip and screen reader label for the increase button.
-  ///
-  /// In en, this message translates to:
-  /// **'Increase counter'**
-  String get counterIncrementTooltip;
-
-  /// Tooltip and screen reader label for the decrease button.
-  ///
-  /// In en, this message translates to:
-  /// **'Decrease counter'**
-  String get counterDecrementTooltip;
-
-  /// Screen reader hint describing keyboard shortcuts on the counter screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Use the arrow keys or + and − to change the value'**
-  String get counterKeyboardHint;
-
-  /// Error shown when local storage fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t access saved data. Please try again.'**
-  String get counterErrorStorage;
-
-  /// Error shown when stored counter data is invalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved counter data couldn\'t be read.'**
-  String get counterErrorCorruptedData;
-
-  /// Error shown when a change would go under the minimum.
-  ///
-  /// In en, this message translates to:
-  /// **'The counter can\'t go below {min}.'**
-  String counterErrorBelowMinimum(int min);
-
-  /// Error shown when a change would go over the maximum.
-  ///
-  /// In en, this message translates to:
-  /// **'The counter can\'t go above {max}.'**
-  String counterErrorAboveMaximum(int max);
 
   /// Screen reader label for loading indicators.
   ///
@@ -347,30 +281,6 @@ abstract class AppLocalizations {
   /// **'Your saved settings couldn\'t be read, so defaults are in use.'**
   String get settingsErrorCorruptedData;
 
-  /// Title of the posts screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Posts'**
-  String get postsTitle;
-
-  /// Shown when the posts list is empty.
-  ///
-  /// In en, this message translates to:
-  /// **'There are no posts yet.'**
-  String get postsEmpty;
-
-  /// Tooltip and screen reader label for the posts button.
-  ///
-  /// In en, this message translates to:
-  /// **'Open posts'**
-  String get postsOpenTooltip;
-
-  /// Banner above the posts list when it is a saved copy because the server could not be reached.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re offline. Showing posts saved on {date}.'**
-  String postsOfflineNotice(DateTime date);
-
   /// Section title on the settings screen for saved copies of data.
   ///
   /// In en, this message translates to:
@@ -400,6 +310,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t clear all offline data. Please try again.'**
   String get offlineDataClearFailed;
+
+  /// Title of the browse screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Chirpdex'**
+  String get browseTitle;
+
+  /// Label of the search field on the browse screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Search birds'**
+  String get browseSearchLabel;
+
+  /// Hint in the empty search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, scientific name or family'**
+  String get browseSearchHint;
+
+  /// Accessibility label of the control that switches how the list is browsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse by'**
+  String get browseModeLabel;
+
+  /// Option: browse the birds by family.
+  ///
+  /// In en, this message translates to:
+  /// **'Families'**
+  String get browseModeFamilies;
+
+  /// Option: browse every bird from A to Z.
+  ///
+  /// In en, this message translates to:
+  /// **'A to Z'**
+  String get browseModeAlphabetical;
+
+  /// Shown when a search finds nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No birds match “{query}”.'**
+  String browseNoResults(String query);
+
+  /// How many birds a search found.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 bird} other{{count} birds}}'**
+  String browseResultCount(int count);
+
+  /// Error when the bundled bird list is missing or broken.
+  ///
+  /// In en, this message translates to:
+  /// **'The bird list could not be read.'**
+  String get catalogErrorUnreadable;
+
+  /// Error when the bundled bird list has no usable entries.
+  ///
+  /// In en, this message translates to:
+  /// **'The bird list holds no usable birds.'**
+  String get catalogErrorInvalid;
+
+  /// How many species a family has in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 species} other{{count} species}}'**
+  String familySpeciesCount(int count);
+
+  /// Shown when a family address has an unknown number.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no family with this number.'**
+  String get familyNotFound;
+
+  /// A bird's catalogue number in Chirpdex, such as No. 00042. The digits are an identifier, not a quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'No. {digits}'**
+  String dexLabel(String digits);
+
+  /// Shown when a bird address has an unknown number.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no bird with this number.'**
+  String get birdNotFound;
+
+  /// Screen reader text of a bird tile.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, number {digits}'**
+  String birdOpenSemanticLabel(String name, String digits);
+
+  /// Title of the songs lane on a bird page.
+  ///
+  /// In en, this message translates to:
+  /// **'Songs'**
+  String get laneSongs;
+
+  /// Title of the calls lane on a bird page.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls'**
+  String get laneCalls;
+
+  /// Title of the lane for drumming, wing sounds and other sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Other sounds'**
+  String get laneOther;
+
+  /// How many recordings a lane holds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 recording} other{{count} recordings}}'**
+  String laneCount(int count);
+
+  /// Screen reader text while recordings load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading recordings'**
+  String get recordingsLoading;
+
+  /// Shown when a bird has no recordings.
+  ///
+  /// In en, this message translates to:
+  /// **'xeno-canto has no recordings of this bird yet.'**
+  String get recordingsNone;
+
+  /// Shown when the app was built without a xeno-canto key.
+  ///
+  /// In en, this message translates to:
+  /// **'Recordings need a xeno-canto API key, and this build has none.'**
+  String get recordingsNeedKey;
+
+  /// xeno-canto's quality rating of a recording, A to E.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality {grade}'**
+  String recordingQuality(String grade);
+
+  /// A recording without a quality rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Not rated'**
+  String get recordingUnrated;
+
+  /// Length of a recording, minutes and two-digit seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}:{seconds}'**
+  String recordingLength(int minutes, String seconds);
+
+  /// Credit line of a recording, as its licence asks: who recorded it, the licence and the catalogue number.
+  ///
+  /// In en, this message translates to:
+  /// **'{recordist} · {licence} · {catalogue}'**
+  String recordingCredit(String recordist, String licence, String catalogue);
+
+  /// Screen reader text of a recording's sonogram picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Sonogram of a {lane} recording'**
+  String sonogramSemanticLabel(String lane);
+
+  /// Screen reader text of a bird's photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of a {name}'**
+  String photoSemanticLabel(String name);
+
+  /// Credit line under a bird's photo; the credit is iNaturalist's text, such as (c) Name, some rights reserved (CC BY-NC).
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {credit}'**
+  String photoCredit(String credit);
+
+  /// Shown in place of a photo when there is none to show.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo'**
+  String get photoUnavailable;
+
+  /// Title of the description section of a bird page.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutTitle;
+
+  /// Source and licence line under a bird's description.
+  ///
+  /// In en, this message translates to:
+  /// **'From Wikipedia · CC BY-SA'**
+  String get aboutSource;
+
+  /// Shown when there is no description.
+  ///
+  /// In en, this message translates to:
+  /// **'Wikipedia has no article on this bird.'**
+  String get aboutNone;
+
+  /// Screen reader text while the description loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the description'**
+  String get aboutLoading;
+
+  /// Line above a bird's name: its catalogue number and its family's scientific name.
+  ///
+  /// In en, this message translates to:
+  /// **'No. {digits} · {family}'**
+  String birdHeaderLine(String digits, String family);
 }
 
 class _AppLocalizationsDelegate

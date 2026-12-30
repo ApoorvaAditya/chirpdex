@@ -1,0 +1,576 @@
+{
+ "schemaVersion": 1,
+ "source": "Sample of the IOC World Bird List, in its order (CC BY 4.0). Replace with tool/import_ioc_list.dart.",
+ "sample": true,
+ "families": [
+  {
+   "scientific": "Anatidae",
+   "english": "Ducks, Geese, Swans"
+  },
+  {
+   "scientific": "Phasianidae",
+   "english": "Pheasants & Allies"
+  },
+  {
+   "scientific": "Caprimulgidae",
+   "english": "Nightjars"
+  },
+  {
+   "scientific": "Trochilidae",
+   "english": "Hummingbirds"
+  },
+  {
+   "scientific": "Cuculidae",
+   "english": "Cuckoos"
+  },
+  {
+   "scientific": "Columbidae",
+   "english": "Pigeons, Doves"
+  },
+  {
+   "scientific": "Gruidae",
+   "english": "Cranes"
+  },
+  {
+   "scientific": "Charadriidae",
+   "english": "Plovers"
+  },
+  {
+   "scientific": "Scolopacidae",
+   "english": "Sandpipers, Snipes"
+  },
+  {
+   "scientific": "Laridae",
+   "english": "Gulls, Terns, Skimmers"
+  },
+  {
+   "scientific": "Gaviidae",
+   "english": "Loons"
+  },
+  {
+   "scientific": "Ardeidae",
+   "english": "Herons, Bitterns"
+  },
+  {
+   "scientific": "Accipitridae",
+   "english": "Kites, Hawks, Eagles"
+  },
+  {
+   "scientific": "Strigidae",
+   "english": "Owls"
+  },
+  {
+   "scientific": "Picidae",
+   "english": "Woodpeckers"
+  },
+  {
+   "scientific": "Falconidae",
+   "english": "Caracaras, Falcons"
+  },
+  {
+   "scientific": "Cacatuidae",
+   "english": "Cockatoos"
+  },
+  {
+   "scientific": "Tyrannidae",
+   "english": "Tyrant Flycatchers"
+  },
+  {
+   "scientific": "Menuridae",
+   "english": "Lyrebirds"
+  },
+  {
+   "scientific": "Meliphagidae",
+   "english": "Honeyeaters"
+  },
+  {
+   "scientific": "Vireonidae",
+   "english": "Vireos, Greenlets, Shrike-babblers"
+  },
+  {
+   "scientific": "Corvidae",
+   "english": "Crows, Jays"
+  },
+  {
+   "scientific": "Paridae",
+   "english": "Tits, Chickadees"
+  },
+  {
+   "scientific": "Alaudidae",
+   "english": "Larks"
+  },
+  {
+   "scientific": "Hirundinidae",
+   "english": "Swallows, Martins"
+  },
+  {
+   "scientific": "Pycnonotidae",
+   "english": "Bulbuls"
+  },
+  {
+   "scientific": "Phylloscopidae",
+   "english": "Leaf Warblers"
+  },
+  {
+   "scientific": "Troglodytidae",
+   "english": "Wrens"
+  },
+  {
+   "scientific": "Mimidae",
+   "english": "Mockingbirds, Thrashers"
+  },
+  {
+   "scientific": "Sturnidae",
+   "english": "Starlings, Rhabdornises"
+  },
+  {
+   "scientific": "Turdidae",
+   "english": "Thrushes"
+  },
+  {
+   "scientific": "Muscicapidae",
+   "english": "Chats, Old World Flycatchers"
+  },
+  {
+   "scientific": "Passeridae",
+   "english": "Old World Sparrows, Snowfinches"
+  },
+  {
+   "scientific": "Fringillidae",
+   "english": "Finches, Euphonias"
+  },
+  {
+   "scientific": "Passerellidae",
+   "english": "New World Sparrows"
+  },
+  {
+   "scientific": "Icteridae",
+   "english": "Oropendolas, Orioles, Blackbirds"
+  },
+  {
+   "scientific": "Parulidae",
+   "english": "New World Warblers"
+  },
+  {
+   "scientific": "Cardinalidae",
+   "english": "Cardinals, Grosbeaks & Allies"
+  }
+ ],
+ "species": [
+  {
+   "family": 1,
+   "scientific": "Cygnus olor",
+   "english": "Mute Swan"
+  },
+  {
+   "family": 1,
+   "scientific": "Aix sponsa",
+   "english": "Wood Duck"
+  },
+  {
+   "family": 1,
+   "scientific": "Anas platyrhynchos",
+   "english": "Mallard"
+  },
+  {
+   "family": 2,
+   "scientific": "Meleagris gallopavo",
+   "english": "Wild Turkey"
+  },
+  {
+   "family": 2,
+   "scientific": "Pavo cristatus",
+   "english": "Indian Peafowl"
+  },
+  {
+   "family": 2,
+   "scientific": "Phasianus colchicus",
+   "english": "Common Pheasant"
+  },
+  {
+   "family": 3,
+   "scientific": "Antrostomus vociferus",
+   "english": "Eastern Whip-poor-will"
+  },
+  {
+   "family": 3,
+   "scientific": "Caprimulgus europaeus",
+   "english": "European Nightjar"
+  },
+  {
+   "family": 4,
+   "scientific": "Calypte anna",
+   "english": "Anna's Hummingbird"
+  },
+  {
+   "family": 4,
+   "scientific": "Archilochus colubris",
+   "english": "Ruby-throated Hummingbird"
+  },
+  {
+   "family": 5,
+   "scientific": "Eudynamys scolopaceus",
+   "english": "Asian Koel"
+  },
+  {
+   "family": 5,
+   "scientific": "Cuculus canorus",
+   "english": "Common Cuckoo"
+  },
+  {
+   "family": 6,
+   "scientific": "Columba livia",
+   "english": "Rock Dove"
+  },
+  {
+   "family": 6,
+   "scientific": "Zenaida macroura",
+   "english": "Mourning Dove"
+  },
+  {
+   "family": 7,
+   "scientific": "Antigone canadensis",
+   "english": "Sandhill Crane"
+  },
+  {
+   "family": 7,
+   "scientific": "Grus grus",
+   "english": "Common Crane"
+  },
+  {
+   "family": 8,
+   "scientific": "Charadrius vociferus",
+   "english": "Killdeer"
+  },
+  {
+   "family": 9,
+   "scientific": "Numenius arquata",
+   "english": "Eurasian Curlew"
+  },
+  {
+   "family": 10,
+   "scientific": "Larus argentatus",
+   "english": "European Herring Gull"
+  },
+  {
+   "family": 11,
+   "scientific": "Gavia immer",
+   "english": "Common Loon"
+  },
+  {
+   "family": 12,
+   "scientific": "Ardea herodias",
+   "english": "Great Blue Heron"
+  },
+  {
+   "family": 13,
+   "scientific": "Haliaeetus leucocephalus",
+   "english": "Bald Eagle"
+  },
+  {
+   "family": 13,
+   "scientific": "Buteo jamaicensis",
+   "english": "Red-tailed Hawk"
+  },
+  {
+   "family": 14,
+   "scientific": "Megascops asio",
+   "english": "Eastern Screech Owl"
+  },
+  {
+   "family": 14,
+   "scientific": "Bubo virginianus",
+   "english": "Great Horned Owl"
+  },
+  {
+   "family": 14,
+   "scientific": "Strix aluco",
+   "english": "Tawny Owl"
+  },
+  {
+   "family": 14,
+   "scientific": "Strix varia",
+   "english": "Barred Owl"
+  },
+  {
+   "family": 15,
+   "scientific": "Dryobates pubescens",
+   "english": "Downy Woodpecker"
+  },
+  {
+   "family": 15,
+   "scientific": "Dendrocopos major",
+   "english": "Great Spotted Woodpecker"
+  },
+  {
+   "family": 15,
+   "scientific": "Dryocopus pileatus",
+   "english": "Pileated Woodpecker"
+  },
+  {
+   "family": 15,
+   "scientific": "Colaptes auratus",
+   "english": "Northern Flicker"
+  },
+  {
+   "family": 16,
+   "scientific": "Falco sparverius",
+   "english": "American Kestrel"
+  },
+  {
+   "family": 16,
+   "scientific": "Falco peregrinus",
+   "english": "Peregrine Falcon"
+  },
+  {
+   "family": 17,
+   "scientific": "Cacatua galerita",
+   "english": "Sulphur-crested Cockatoo"
+  },
+  {
+   "family": 18,
+   "scientific": "Sayornis phoebe",
+   "english": "Eastern Phoebe"
+  },
+  {
+   "family": 18,
+   "scientific": "Tyrannus tyrannus",
+   "english": "Eastern Kingbird"
+  },
+  {
+   "family": 19,
+   "scientific": "Menura novaehollandiae",
+   "english": "Superb Lyrebird"
+  },
+  {
+   "family": 20,
+   "scientific": "Prosthemadera novaeseelandiae",
+   "english": "Tui"
+  },
+  {
+   "family": 21,
+   "scientific": "Vireo olivaceus",
+   "english": "Red-eyed Vireo"
+  },
+  {
+   "family": 22,
+   "scientific": "Cyanocitta cristata",
+   "english": "Blue Jay"
+  },
+  {
+   "family": 22,
+   "scientific": "Pica pica",
+   "english": "Eurasian Magpie"
+  },
+  {
+   "family": 22,
+   "scientific": "Corvus brachyrhynchos",
+   "english": "American Crow"
+  },
+  {
+   "family": 22,
+   "scientific": "Corvus corax",
+   "english": "Northern Raven"
+  },
+  {
+   "family": 23,
+   "scientific": "Cyanistes caeruleus",
+   "english": "Eurasian Blue Tit"
+  },
+  {
+   "family": 23,
+   "scientific": "Parus major",
+   "english": "Great Tit"
+  },
+  {
+   "family": 23,
+   "scientific": "Poecile atricapillus",
+   "english": "Black-capped Chickadee"
+  },
+  {
+   "family": 23,
+   "scientific": "Baeolophus bicolor",
+   "english": "Tufted Titmouse"
+  },
+  {
+   "family": 24,
+   "scientific": "Eremophila alpestris",
+   "english": "Horned Lark"
+  },
+  {
+   "family": 24,
+   "scientific": "Alauda arvensis",
+   "english": "Eurasian Skylark"
+  },
+  {
+   "family": 25,
+   "scientific": "Hirundo rustica",
+   "english": "Barn Swallow"
+  },
+  {
+   "family": 26,
+   "scientific": "Pycnonotus cafer",
+   "english": "Red-vented Bulbul"
+  },
+  {
+   "family": 27,
+   "scientific": "Phylloscopus collybita",
+   "english": "Common Chiffchaff"
+  },
+  {
+   "family": 28,
+   "scientific": "Troglodytes troglodytes",
+   "english": "Eurasian Wren"
+  },
+  {
+   "family": 28,
+   "scientific": "Troglodytes aedon",
+   "english": "House Wren"
+  },
+  {
+   "family": 28,
+   "scientific": "Thryothorus ludovicianus",
+   "english": "Carolina Wren"
+  },
+  {
+   "family": 29,
+   "scientific": "Dumetella carolinensis",
+   "english": "Grey Catbird"
+  },
+  {
+   "family": 29,
+   "scientific": "Mimus polyglottos",
+   "english": "Northern Mockingbird"
+  },
+  {
+   "family": 30,
+   "scientific": "Acridotheres tristis",
+   "english": "Common Myna"
+  },
+  {
+   "family": 30,
+   "scientific": "Sturnus vulgaris",
+   "english": "Common Starling"
+  },
+  {
+   "family": 31,
+   "scientific": "Sialia sialis",
+   "english": "Eastern Bluebird"
+  },
+  {
+   "family": 31,
+   "scientific": "Hylocichla mustelina",
+   "english": "Wood Thrush"
+  },
+  {
+   "family": 31,
+   "scientific": "Turdus merula",
+   "english": "Common Blackbird"
+  },
+  {
+   "family": 31,
+   "scientific": "Turdus philomelos",
+   "english": "Song Thrush"
+  },
+  {
+   "family": 31,
+   "scientific": "Turdus migratorius",
+   "english": "American Robin"
+  },
+  {
+   "family": 32,
+   "scientific": "Copsychus saularis",
+   "english": "Oriental Magpie-Robin"
+  },
+  {
+   "family": 32,
+   "scientific": "Erithacus rubecula",
+   "english": "European Robin"
+  },
+  {
+   "family": 32,
+   "scientific": "Luscinia megarhynchos",
+   "english": "Common Nightingale"
+  },
+  {
+   "family": 33,
+   "scientific": "Passer domesticus",
+   "english": "House Sparrow"
+  },
+  {
+   "family": 34,
+   "scientific": "Fringilla coelebs",
+   "english": "Common Chaffinch"
+  },
+  {
+   "family": 34,
+   "scientific": "Haemorhous mexicanus",
+   "english": "House Finch"
+  },
+  {
+   "family": 34,
+   "scientific": "Spinus tristis",
+   "english": "American Goldfinch"
+  },
+  {
+   "family": 35,
+   "scientific": "Junco hyemalis",
+   "english": "Dark-eyed Junco"
+  },
+  {
+   "family": 35,
+   "scientific": "Zonotrichia albicollis",
+   "english": "White-throated Sparrow"
+  },
+  {
+   "family": 35,
+   "scientific": "Melospiza melodia",
+   "english": "Song Sparrow"
+  },
+  {
+   "family": 36,
+   "scientific": "Sturnella neglecta",
+   "english": "Western Meadowlark"
+  },
+  {
+   "family": 36,
+   "scientific": "Icterus galbula",
+   "english": "Baltimore Oriole"
+  },
+  {
+   "family": 36,
+   "scientific": "Agelaius phoeniceus",
+   "english": "Red-winged Blackbird"
+  },
+  {
+   "family": 37,
+   "scientific": "Seiurus aurocapilla",
+   "english": "Ovenbird"
+  },
+  {
+   "family": 37,
+   "scientific": "Geothlypis trichas",
+   "english": "Common Yellowthroat"
+  },
+  {
+   "family": 37,
+   "scientific": "Setophaga petechia",
+   "english": "American Yellow Warbler"
+  },
+  {
+   "family": 38,
+   "scientific": "Cardinalis cardinalis",
+   "english": "Northern Cardinal"
+  },
+  {
+   "family": 38,
+   "scientific": "Pheucticus ludovicianus",
+   "english": "Rose-breasted Grosbeak"
+  },
+  {
+   "family": 38,
+   "scientific": "Passerina cyanea",
+   "english": "Indigo Bunting"
+  }
+ ]
+}

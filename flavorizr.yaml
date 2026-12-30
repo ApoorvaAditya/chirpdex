@@ -8,31 +8,31 @@
 flavors:
   development:
     app:
-      name: "Template Dev"
+      name: "Chirpdex Dev"
     android:
-      applicationId: "com.template.template.development"
+      applicationId: "com.apoorvaaditya.chirpdex.development"
     ios:
-      bundleId: "com.template.template.development"
+      bundleId: "com.apoorvaaditya.chirpdex.development"
     macos:
-      bundleId: "com.template.template.development"
+      bundleId: "com.apoorvaaditya.chirpdex.development"
   staging:
     app:
-      name: "Template Staging"
+      name: "Chirpdex Staging"
     android:
-      applicationId: "com.template.template.staging"
+      applicationId: "com.apoorvaaditya.chirpdex.staging"
     ios:
-      bundleId: "com.template.template.staging"
+      bundleId: "com.apoorvaaditya.chirpdex.staging"
     macos:
-      bundleId: "com.template.template.staging"
+      bundleId: "com.apoorvaaditya.chirpdex.staging"
   production:
     app:
-      name: "Template"
+      name: "Chirpdex"
     android:
-      applicationId: "com.template.template"
+      applicationId: "com.apoorvaaditya.chirpdex"
     ios:
-      bundleId: "com.template.template"
+      bundleId: "com.apoorvaaditya.chirpdex"
     macos:
-      bundleId: "com.template.template"
+      bundleId: "com.apoorvaaditya.chirpdex"
 
 instructions:
   - android:flavorizrGradle

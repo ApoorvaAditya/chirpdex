@@ -1,9 +1,9 @@
 import 'dart:ui' show Locale, PlatformDispatcher;
 
+import 'package:chirpdex/l10n/l10n.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart' show Bidi;
-import 'package:template/l10n/l10n.dart';
 
 /// What replaces a widget that threw while building: a short, localized
 /// message instead of the grey (release) or red (debug) default.

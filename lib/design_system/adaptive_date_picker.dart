@@ -1,13 +1,13 @@
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/design_system/adaptive_buttons.dart';
+import 'package:chirpdex/design_system/ui_style.dart';
+import 'package:chirpdex/l10n/l10n.dart';
+import 'package:chirpdex/theme/theme_context.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoDatePicker, CupertinoDatePickerMode;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/adaptive_buttons.dart';
-import 'package:template/design_system/ui_style.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/theme_context.dart';
 
 /// Lets the user pick a day from [first] to [last]: Apple's wheels on a sheet
 /// called [title], or Material's date picker. `null` when they close it

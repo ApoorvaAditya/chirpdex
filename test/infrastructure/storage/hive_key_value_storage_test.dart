@@ -1,9 +1,9 @@
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/infrastructure/storage/hive_key_value_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hive_ce/hive_ce.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/infrastructure/storage/hive_key_value_storage.dart';
 
 class _MockBox extends Mock implements Box<String>;
 

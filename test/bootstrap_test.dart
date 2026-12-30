@@ -1,6 +1,11 @@
 import 'dart:ui';
 
 import 'package:app_core/app_core.dart';
+import 'package:chirpdex/app/startup_error_app.dart';
+import 'package:chirpdex/bootstrap.dart';
+import 'package:chirpdex/config/app_config.dart';
+import 'package:chirpdex/config/config_failure.dart';
+import 'package:chirpdex/di/injection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,11 +13,6 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/app/startup_error_app.dart';
-import 'package:template/bootstrap.dart';
-import 'package:template/config/app_config.dart';
-import 'package:template/config/config_failure.dart';
-import 'package:template/di/injection.dart';
 
 class _MockLogger extends Mock implements AppLogger;
 
